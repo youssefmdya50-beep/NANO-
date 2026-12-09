@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Nanochemistry | Eng: Youssef Elahariry</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,11 +16,11 @@
   <style>
     :root {
       --white: #ffffff;
-      --off-white: #f7f7f8;
-      --light-gray: #e5e7eb;
-      --mid-gray: #6b7280;
-      --black: #0a0a0a;
-      --dark: #171717;
+      --soft: #f5f5f7;
+      --border: #e4e4e7;
+      --muted: #71717a;
+      --dark: #18181b;
+      --black: #09090b;
     }
 
     * {
@@ -38,148 +38,60 @@
       overflow: hidden;
     }
 
-    .player-shell {
+    /* الحاوية الرئيسية بمقاس الشاشة الفعلي على الموبايل والكمبيوتر */
+    .video-app {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
       display: flex;
       flex-direction: column;
-      width: 100vw;
-      height: 100vh;
       background: var(--white);
     }
 
-    /* الشريط العلوي: الأقسام الخمسة */
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 20px;
-      border-bottom: 1.5px solid var(--light-gray);
-      background: var(--white);
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-family: 'Inter', sans-serif;
-      font-weight: 800;
-      font-size: 1rem;
-      letter-spacing: 0.5px;
-      color: var(--black);
-      white-space: nowrap;
-    }
-
-    .sections-nav {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .sections-nav::-webkit-scrollbar { display: none; }
-
-    .sec-btn {
-      padding: 6px 13px;
-      border-radius: 999px;
-      border: 1.5px solid var(--light-gray);
-      background: var(--white);
-      color: var(--dark);
-      font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s ease;
-    }
-    .sec-btn:hover { border-color: var(--black); }
-    .sec-btn.active {
-      background: var(--black);
-      color: var(--white);
-      border-color: var(--black);
-    }
-
-    /* شريط التنقل داخل نفس القسم (صور / 3D / أسئلة) */
-    .sub-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 20px;
-      background: var(--off-white);
-      border-bottom: 1px solid var(--light-gray);
-      flex-shrink: 0;
-    }
-
-    .sub-pills {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .sub-pills::-webkit-scrollbar { display: none; }
-
-    .sub-pill {
-      padding: 5px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--light-gray);
-      background: var(--white);
-      color: var(--dark);
-      font-family: 'Cairo', sans-serif;
-      font-weight: 700;
-      font-size: 0.8rem;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s;
-    }
-    .sub-pill:hover { border-color: var(--black); }
-    .sub-pill.active {
-      background: var(--black);
-      color: var(--white);
-      border-color: var(--black);
-    }
-
-    .sub-arrows {
-      display: flex;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    /* المسرح الرئيسي */
-    .main-stage {
+    /* منطقة العرض الرئيسية (تأخذ كل المساحة فوق المشغل) */
+    .stage {
       flex: 1;
       min-height: 0;
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 24px;
-      padding: 20px 24px;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 22px;
+      padding: 18px 24px 12px;
       align-items: center;
       overflow: hidden;
+      animation: fadeIn 0.25s ease;
     }
 
-    .main-stage.full-center {
+    .stage.outro-mode {
       grid-template-columns: 1fr;
       justify-items: center;
     }
 
+    @keyframes fadeIn {
+      from { opacity: 0.35; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     /* عمود الشرح */
-    .text-pane {
+    .text-col {
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 14px;
+      gap: 12px;
       height: 100%;
       overflow-y: auto;
-      padding-left: 6px;
+      padding-left: 4px;
     }
 
-    .tag-row {
+    .meta-row {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .slide-tag {
-      display: inline-block;
+    .badge {
       background: var(--black);
       color: var(--white);
       font-size: 0.78rem;
@@ -188,110 +100,107 @@
       border-radius: 6px;
     }
 
-    .slide-tag.outline {
-      background: var(--white);
+    .badge.light {
+      background: var(--soft);
       color: var(--black);
       border: 1.5px solid var(--black);
     }
 
-    .slide-title {
-      font-size: 1.55rem;
+    .shot-title {
+      font-size: 1.5rem;
       font-weight: 900;
       line-height: 1.35;
       color: var(--black);
     }
 
-    .en-box {
+    .qa-box {
+      background: var(--black);
+      color: var(--white);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.65;
+    }
+
+    .en-line {
       direction: ltr;
       text-align: left;
       font-family: 'Inter', sans-serif;
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 700;
       line-height: 1.55;
       color: var(--black);
-      background: var(--off-white);
+      background: var(--soft);
       border-left: 4px solid var(--black);
-      padding: 12px 16px;
+      padding: 11px 14px;
       border-radius: 8px;
     }
 
-    .ar-box {
-      font-size: 1.12rem;
+    .ar-line {
+      font-size: 1.1rem;
       font-weight: 600;
       line-height: 1.85;
       color: var(--dark);
     }
 
-    .qa-question {
-      background: var(--black);
-      color: var(--white);
-      padding: 10px 14px;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 700;
-      line-height: 1.65;
-    }
-
-    .samir-stamp {
+    .stamp {
       display: inline-block;
       align-self: flex-start;
       background: var(--black);
       color: var(--white);
+      font-size: 0.88rem;
       font-weight: 800;
-      font-size: 0.9rem;
       padding: 5px 14px;
       border-radius: 6px;
     }
 
-    /* أزرار داخل الشريحة (مثل الـ 7 أمثلة والمواد النانوية) */
-    .inline-controls {
+    .inline-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 4px;
     }
 
-    .mini-btn {
-      padding: 6px 12px;
+    .chip-btn {
+      padding: 5px 11px;
       border-radius: 8px;
       border: 1.5px solid var(--black);
       background: var(--white);
       color: var(--black);
       font-family: 'Cairo', sans-serif;
       font-weight: 700;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       cursor: pointer;
-      transition: all 0.15s;
     }
-    .mini-btn:hover, .mini-btn.active {
+    .chip-btn.active, .chip-btn:hover {
       background: var(--black);
       color: var(--white);
     }
 
-    /* عمود العرض المرئي */
-    .visual-pane {
+    /* شاشة العرض المرئي (صور / 3D / فيديو / محاكاة) */
+    .media-col {
       position: relative;
       width: 100%;
       height: 100%;
-      max-height: 70vh;
-      background: var(--off-white);
-      border: 1.5px solid var(--light-gray);
-      border-radius: 18px;
+      max-height: 74dvh;
+      background: var(--soft);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .visual-pane:fullscreen,
-    .visual-pane:-webkit-full-screen {
+    .media-col:fullscreen,
+    .media-col:-webkit-full-screen {
       max-height: 100vh;
-      border-radius: 0;
       border: none;
+      border-radius: 0;
       background: var(--white);
     }
 
-    .visual-layer {
+    .layer {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -299,22 +208,19 @@
       display: none;
       align-items: center;
       justify-content: center;
-      background: var(--off-white);
+      background: var(--white);
     }
-    .visual-layer.active { display: flex; }
+    .layer.active { display: flex; }
 
-    .visual-layer img {
+    .layer img {
       width: 100%;
       height: 100%;
       object-fit: contain;
       background: var(--white);
     }
+    .layer img.cover { object-fit: cover; }
 
-    .visual-layer img.cover {
-      object-fit: cover;
-    }
-
-    .visual-layer video {
+    .layer video {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -322,14 +228,13 @@
       cursor: pointer;
     }
 
-    .sketchfab-crop {
+    .sketchfab-box {
       width: 100%;
       height: 100%;
       overflow: hidden;
-      position: relative;
       background: var(--white);
     }
-    .sketchfab-crop iframe {
+    .sketchfab-box iframe {
       width: 100%;
       height: calc(100% + 120px);
       margin-top: -60px;
@@ -338,10 +243,10 @@
       display: block;
     }
 
-    .three-box, model-viewer {
+    .three-holder, model-viewer {
       width: 100%;
       height: 100%;
-      background: radial-gradient(circle at center, #ffffff 0%, #eceef2 100%);
+      background: radial-gradient(circle at center, #ffffff 0%, #ededf0 100%);
       --poster-color: transparent;
     }
 
@@ -352,270 +257,410 @@
       background: var(--white);
     }
 
-    .btn-fs {
+    /* عداد لقطة صغير داخل الشاشة */
+    .shot-timer-pill {
       position: absolute;
-      bottom: 12px;
-      left: 12px;
-      z-index: 40;
-      background: var(--black);
+      top: 10px;
+      right: 10px;
+      z-index: 35;
+      background: rgba(9, 9, 11, 0.85);
+      color: var(--white);
+      font-family: 'Inter', 'Cairo', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .fs-media-btn {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      z-index: 35;
+      background: rgba(9, 9, 11, 0.85);
       color: var(--white);
       border: none;
-      padding: 6px 12px;
+      padding: 5px 11px;
       border-radius: 8px;
       font-family: 'Cairo', sans-serif;
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       cursor: pointer;
-      opacity: 0.85;
-      transition: opacity 0.15s;
     }
-    .btn-fs:hover { opacity: 1; }
 
-    .reactivity-overlay {
+    .react-end-box {
       position: absolute;
       inset: 0;
-      background: rgba(10, 10, 10, 0.92);
+      background: rgba(9, 9, 11, 0.92);
       color: var(--white);
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 14px;
-      padding: 24px;
+      gap: 12px;
+      padding: 20px;
       text-align: center;
       z-index: 30;
     }
-    .reactivity-overlay.active { display: flex; }
+    .react-end-box.active { display: flex; }
 
-    /* شاشة الخاتمة */
-    .outro-card {
+    /* شاشة النهاية */
+    .outro-wrap {
       text-align: center;
-      max-width: 720px;
+      max-width: 700px;
       width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
-    .outro-card img {
+    .outro-wrap img {
       width: 100%;
-      max-height: 48vh;
+      max-height: 52dvh;
       object-fit: contain;
       border-radius: 14px;
-      border: 1.5px solid var(--light-gray);
+      border: 1.5px solid var(--border);
     }
 
-    /* الشريط السفلي (مشغل الفيديو) */
-    .bottom-bar {
-      border-top: 1.5px solid var(--light-gray);
+    /* =======================================================
+       مشغّل الفيديو السفلي (كل التحكم في الأسفل فقط)
+       ======================================================= */
+    .player-dock {
+      position: relative;
+      flex-shrink: 0;
       background: var(--white);
-      padding: 10px 20px 12px;
+      border-top: 2px solid var(--black);
+      padding: 8px 18px calc(10px + env(safe-area-inset-bottom, 0px));
       display: flex;
       flex-direction: column;
       gap: 8px;
-      flex-shrink: 0;
+      z-index: 50;
     }
 
-    .timeline-wrap {
-      position: relative;
-      width: 100%;
-      height: 10px;
-      background: var(--light-gray);
-      border-radius: 999px;
-      cursor: pointer;
-      overflow: hidden;
-    }
-
-    .timeline-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--black);
-      transition: width 0.12s linear;
-    }
-
-    .controls-row {
+    /* صف التنقل بين صور ومجسمات نفس القسم */
+    .sub-strip {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+    }
+
+    .sub-items {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex: 1;
+    }
+    .sub-items::-webkit-scrollbar { display: none; }
+
+    .sub-btn {
+      padding: 4px 11px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border);
+      background: var(--soft);
+      color: var(--dark);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .sub-btn.active {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+    }
+
+    .nav-pair {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    /* شريط الوقت زي اليوتيوب (من الشمال لليمين) */
+    .scrubber-wrap {
+      direction: ltr;
+      position: relative;
+      width: 100%;
+      height: 14px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .scrubber-track {
+      position: relative;
+      width: 100%;
+      height: 7px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .scrubber-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--black);
+    }
+
+    .scrubber-ticks {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .tick {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .scrubber-thumb {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      width: 14px;
+      height: 14px;
+      background: var(--black);
+      border: 2px solid var(--white);
+      box-shadow: 0 0 0 1.5px var(--black);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    /* صف أزرار المشغّل الأساسية */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .ctrl-group {
+    .ctrl-side {
       display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
     }
 
-    .ctrl-btn {
-      padding: 7px 13px;
+    .p-btn {
+      padding: 6px 12px;
       border-radius: 8px;
       border: 1.5px solid var(--black);
       background: var(--white);
       color: var(--black);
       font-family: 'Cairo', sans-serif;
       font-weight: 800;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       cursor: pointer;
-      transition: all 0.15s;
       white-space: nowrap;
+      line-height: 1.2;
     }
-    .ctrl-btn:hover { background: var(--off-white); }
-    .ctrl-btn.primary {
+    .p-btn:hover { background: var(--soft); }
+    .p-btn.solid {
       background: var(--black);
       color: var(--white);
     }
-    .ctrl-btn.primary:hover { background: #262626; }
+    .p-btn.solid:hover { background: #27272a; }
 
-    .time-readout {
+    .time-text {
+      direction: ltr;
       font-family: 'Inter', monospace;
       font-weight: 800;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       color: var(--black);
-      direction: ltr;
-      padding: 0 6px;
+      padding: 0 4px;
+      white-space: nowrap;
     }
 
-    .slide-counter {
-      font-size: 0.84rem;
+    /* قائمة الأقسام الخمسة (تفتح للأعلى من الشريط السفلي) */
+    .chapters-popup {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      left: 18px;
+      background: var(--white);
+      border: 2px solid var(--black);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 230px;
+      z-index: 80;
+    }
+    .chapters-popup.open { display: flex; }
+
+    .chap-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--black);
+      font-family: 'Cairo', sans-serif;
       font-weight: 700;
-      color: var(--mid-gray);
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-align: right;
+    }
+    .chap-item.active, .chap-item:hover {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
     }
 
-    /* التوافق مع الموبايل */
+    /* توافق كامل مع الموبايل */
     @media (max-width: 900px) {
-      .top-bar { padding: 8px 12px; }
-      .brand-title { display: none; }
-      .sub-bar { padding: 6px 12px; }
-      .main-stage {
+      .stage {
         grid-template-columns: 1fr;
-        grid-template-rows: 46% 54%;
-        gap: 10px;
-        padding: 10px 12px;
+        grid-template-rows: 44% 56%;
+        gap: 8px;
+        padding: 10px 12px 6px;
       }
-      .visual-pane {
+      .media-col {
         order: -1;
         max-height: none;
       }
-      .slide-title { font-size: 1.15rem; }
-      .en-box { font-size: 0.84rem; padding: 8px 10px; }
-      .ar-box { font-size: 0.9rem; line-height: 1.65; }
-      .qa-question { font-size: 0.86rem; padding: 8px 10px; }
-      .bottom-bar { padding: 8px 12px; }
-      .ctrl-btn { padding: 5px 9px; font-size: 0.76rem; }
-      .time-readout { font-size: 0.8rem; }
+      .shot-title { font-size: 1.08rem; }
+      .en-line { font-size: 0.82rem; padding: 7px 10px; }
+      .ar-line { font-size: 0.88rem; line-height: 1.65; }
+      .qa-box { font-size: 0.84rem; padding: 7px 10px; }
+      .badge { font-size: 0.7rem; padding: 3px 8px; }
+      .stamp { font-size: 0.76rem; padding: 4px 10px; }
+
+      .player-dock {
+        padding: 6px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+        gap: 6px;
+      }
+      .sub-btn { font-size: 0.72rem; padding: 4px 8px; }
+      .p-btn { font-size: 0.74rem; padding: 5px 8px; }
+      .time-text { font-size: 0.76rem; }
+      .chapters-popup { left: 10px; right: 10px; min-width: auto; }
     }
   </style>
 </head>
 <body>
 
-<div class="player-shell" id="player-shell">
+<div class="video-app" id="video-app">
 
-  <!-- 1. الشريط العلوي: الأقسام -->
-  <header class="top-bar">
-    <div class="brand-title">NANOCHEMISTRY</div>
-    <nav class="sections-nav" id="sections-nav"></nav>
-  </header>
+  <!-- المسرح الرئيسي -->
+  <main class="stage" id="stage">
+    <section class="text-col" id="text-col"></section>
 
-  <!-- 2. الشريط الفرعي: التنقل داخل نفس القسم من صورة لصورة أو 3D -->
-  <div class="sub-bar">
-    <div class="sub-pills" id="sub-pills"></div>
-    <div class="sub-arrows">
-      <button class="ctrl-btn" onclick="prevSlide()">← السابق</button>
-      <button class="ctrl-btn primary" onclick="nextSlide()">التالي →</button>
-    </div>
-  </div>
+    <section class="media-col" id="media-col">
+      <div class="shot-timer-pill" id="shot-timer-pill">00:14</div>
+      <button class="fs-media-btn" onclick="toggleFS(document.getElementById('media-col'))">⛶ تكبير</button>
 
-  <!-- 3. المسرح الرئيسي -->
-  <main class="main-stage" id="main-stage">
-
-    <!-- عمود النص والشرح -->
-    <section class="text-pane" id="text-pane"></section>
-
-    <!-- عمود العرض المرئي -->
-    <section class="visual-pane" id="visual-pane">
-      <button class="btn-fs" onclick="toggleFullScreen(document.getElementById('visual-pane'))">⛶ ملء الشاشة</button>
-
-      <!-- طبقة الصور -->
-      <div class="visual-layer" id="layer-image">
+      <!-- الصور -->
+      <div class="layer" id="layer-image">
         <img id="stage-img" src="" alt="" />
       </div>
 
-      <!-- طبقة Sketchfab: الميكروسكوب SEM -->
-      <div class="visual-layer" id="layer-sem">
-        <div class="sketchfab-crop">
+      <!-- الميكروسكوب SEM -->
+      <div class="layer" id="layer-sem">
+        <div class="sketchfab-box">
           <iframe title="SEM" allowfullscreen src="https://sketchfab.com/models/39d882d22227475a8e1ec8ba2a7cee6f/embed?autostart=1&preload=1&ui_infos=0&ui_controls=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0"></iframe>
         </div>
       </div>
 
-      <!-- طبقة الـ 7 أمثلة (فيديو + GLB + Three.js) -->
-      <div class="visual-layer" id="layer-zoom">
-        <video id="zoom-video" playsinline autoplay muted style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:10;"></video>
+      <!-- الـ 7 أمثلة -->
+      <div class="layer" id="layer-zoom">
+        <video id="zoom-video" playsinline autoplay muted style="position:absolute; inset:0; z-index:10;"></video>
         <model-viewer id="zoom-glb" src="h2o_molecule.glb" camera-controls auto-rotate shadow-intensity="1" style="position:absolute; inset:0; z-index:6; opacity:0; pointer-events:none;"></model-viewer>
-        <div id="zoom-three" class="three-box" style="position:absolute; inset:0; z-index:5; opacity:0; pointer-events:none;"></div>
+        <div id="zoom-three" class="three-holder" style="position:absolute; inset:0; z-index:5; opacity:0; pointer-events:none;"></div>
       </div>
 
-      <!-- طبقة مقارنة الـ 7 أمثلة معاً 3D -->
-      <div class="visual-layer" id="layer-lineup">
-        <div id="lineup-three" class="three-box"></div>
+      <!-- مقارنة الـ 7 أمثلة 3D -->
+      <div class="layer" id="layer-lineup">
+        <div id="lineup-three" class="three-holder"></div>
       </div>
 
-      <!-- طبقة المواد النانوية 3D -->
-      <div class="visual-layer" id="layer-nanomat">
-        <div id="nanomat-three" class="three-box"></div>
+      <!-- المواد النانوية 3D -->
+      <div class="layer" id="layer-nanomat">
+        <div id="nanomat-three" class="three-holder"></div>
         <model-viewer id="nanomat-cnt" src="nanotube.glb" camera-controls auto-rotate shadow-intensity="1" style="display:none;"></model-viewer>
       </div>
 
-      <!-- طبقة فيديو التفاعل -->
-      <div class="visual-layer" id="layer-reactivity">
-        <video id="reactivity-video" src="WhatsApp Video 2026-10-27 at 8.25.16 PM.mp4" playsinline muted></video>
-        <div class="reactivity-overlay" id="reactivity-overlay">
-          <div style="font-size:1.15rem; font-weight:800;">سبيكة الحديد ما ولعتش.. لكن بودرة الحديد النانوي ولعت في ثانية!</div>
-          <div style="font-size:0.95rem; max-width:520px; color:#d4d4d8;">السبب هو مساحة السطح الضخمة اللي خلت كل ذرات الحديد تلمس الأكسجين مع بعض في نفس اللحظة.</div>
-          <button class="ctrl-btn" onclick="replayReactivity()">إعادة الفيديو</button>
+      <!-- فيديو الحديد النانوي -->
+      <div class="layer" id="layer-reactivity">
+        <video id="react-video" src="WhatsApp Video 2026-10-27 at 8.25.16 PM.mp4" playsinline muted></video>
+        <div class="react-end-box" id="react-end-box">
+          <div style="font-size:1.1rem; font-weight:800;">سبيكة الحديد ما ولعتش.. لكن بودرة الحديد النانوي ولعت في ثانية!</div>
+          <div style="font-size:0.9rem; color:#d4d4d8; max-width:460px;">لأن مساحة السطح زادت جداً فكل ذرات الحديد لمست الأكسجين مع بعض في نفس اللحظة.</div>
+          <button class="p-btn" onclick="replayReact()">إعادة الفيديو</button>
         </div>
       </div>
 
-      <!-- طبقة Sketchfab: كرة البوكي -->
-      <div class="visual-layer" id="layer-bucky">
-        <div class="sketchfab-crop">
+      <!-- كرة البوكي 3D -->
+      <div class="layer" id="layer-bucky">
+        <div class="sketchfab-box">
           <iframe title="Buckyball" allowfullscreen src="https://sketchfab.com/models/c98e4836e1a049fe9fcca6d1e7489a19/embed?autostart=1&preload=1&ui_infos=0&ui_controls=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0"></iframe>
         </div>
       </div>
 
-      <!-- طبقة Sketchfab: معالج AMD Ryzen -->
-      <div class="visual-layer" id="layer-cpu">
-        <div class="sketchfab-crop">
+      <!-- معالج AMD Ryzen 3D -->
+      <div class="layer" id="layer-cpu">
+        <div class="sketchfab-box">
           <iframe title="AMD Ryzen" allowfullscreen src="https://sketchfab.com/models/b51dd1ed7b0a49f885ea0d03929995c3/embed?autostart=1&preload=1&ui_infos=0&ui_controls=0&ui_stop=0&ui_watermark=0&ui_hint=0&ui_ar=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0"></iframe>
         </div>
       </div>
 
-      <!-- طبقة الرسوم التوضيحية التفاعلية (للأجزاء اللي ملهاش صورة) -->
-      <div class="visual-layer" id="layer-canvas">
+      <!-- الرسوم التوضيحية التفاعلية -->
+      <div class="layer" id="layer-canvas">
         <canvas id="sim-canvas" class="sim-canvas"></canvas>
       </div>
     </section>
-
   </main>
 
-  <!-- 4. الشريط السفلي: مشغل الفيديو والتحكم بالثانية -->
-  <footer class="bottom-bar">
-    <div class="timeline-wrap" id="timeline-wrap" title="اضغط للانتقال لأي لحظة">
-      <div class="timeline-fill" id="timeline-fill"></div>
+  <!-- مشغّل الفيديو السفلي -->
+  <footer class="player-dock">
+
+    <!-- قائمة الأقسام الخمسة (تفتح للأعلى) -->
+    <div class="chapters-popup" id="chapters-popup"></div>
+
+    <!-- صف التنقل جوه نفس القسم من صورة لصورة -->
+    <div class="sub-strip">
+      <div class="sub-items" id="sub-items"></div>
+      <div class="nav-pair">
+        <button class="p-btn" onclick="prevShot()">السابق</button>
+        <button class="p-btn solid" onclick="nextShot()">التالي</button>
+      </div>
     </div>
 
-    <div class="controls-row">
-      <div class="ctrl-group">
-        <button class="ctrl-btn primary" id="btn-play" onclick="togglePlay()">▶ تشغيل</button>
-        <button class="ctrl-btn" onclick="skipSeconds(-1)">-1 ث</button>
-        <button class="ctrl-btn" onclick="skipSeconds(1)">+1 ث</button>
-        <span class="time-readout" id="time-readout">00:00 / 05:00</span>
+    <!-- شريط وقت الفيديو المقسّم -->
+    <div class="scrubber-wrap" id="scrubber-wrap">
+      <div class="scrubber-track">
+        <div class="scrubber-fill" id="scrubber-fill"></div>
+        <div class="scrubber-ticks" id="scrubber-ticks"></div>
+      </div>
+      <div class="scrubber-thumb" id="scrubber-thumb"></div>
+    </div>
+
+    <!-- أزرار الفيديو والوقت -->
+    <div class="controls-bar">
+      <div class="ctrl-side">
+        <button class="p-btn solid" id="btn-play" onclick="togglePlay()">⏸ إيقاف</button>
+        <button class="p-btn" onclick="skipSec(-1)">-1 ث</button>
+        <button class="p-btn" onclick="skipSec(1)">+1 ث</button>
+        <span class="time-text" id="time-text">00:00 / 05:00</span>
       </div>
 
-      <div class="ctrl-group">
-        <span class="slide-counter" id="slide-counter">1 / 22</span>
-        <button class="ctrl-btn" onclick="toggleFullScreen(document.getElementById('player-shell'))">⛶ شاشة كاملة</button>
+      <div class="ctrl-side">
+        <button class="p-btn" id="btn-speed" onclick="cycleSpeed()">1x</button>
+        <button class="p-btn" onclick="toggleChapters()">الأقسام ☰</button>
+        <button class="p-btn" onclick="toggleFS(document.getElementById('video-app'))">⛶</button>
       </div>
     </div>
   </footer>
@@ -624,35 +669,35 @@
 
 <script>
   // =========================================================================
-  // 1. بيانات الـ 22 لقطة (مجموع المدة = 300 ثانية = 5:00 بالظبط)
+  // 1. بيانات الـ 22 لقطة (مجموع المدة = 300 ثانية = 05:00 بالظبط)
   // =========================================================================
   const SECTIONS = [
-    { id: 0, label: '1. كيمياء النانو' },
-    { id: 1, label: '2. مقياس النانو' },
-    { id: 2, label: '3. المواد النانوية' },
-    { id: 3, label: '4. الخصائص والتفاعل' },
-    { id: 4, label: '5. التطبيقات' }
+    { id: 0, title: '1. كيمياء النانو' },
+    { id: 1, title: '2. مقياس النانو' },
+    { id: 2, title: '3. المواد النانوية' },
+    { id: 3, title: '4. الخصائص والتفاعل' },
+    { id: 4, title: '5. التطبيقات' }
   ];
 
-  const SLIDES = [
-    // ===== القسم 1 (65 ثانية) =====
+  const SHOTS = [
+    // القسم 1 (62 ثانية)
     {
-      section: 0, shortLabel: 'التعريف', duration: 14,
+      section: 0, label: 'التعريف', duration: 14,
       tag: '1- What is Nanochemistry?', title: 'يعني إيه كيمياء النانو؟',
       en: 'Nanochemistry is the study of very small materials at the nanoscale, where ordinary materials like gold or carbon show completely new properties.',
-      ar: 'كيمياء النانو بتدرس المواد لما نصغّرها لحجم صغير جداً (مقياس النانو). المفاجأة إن المواد العادية زي الدهب أو الكربون أول ما توصل للحجم ده، صفاتها وسلوكها بيتغيروا تماماً عن حجمها الطبيعي.',
+      ar: 'كيمياء النانو بتدرس المواد لما نصغّرها لحجم صغير جداً (مقياس النانو). المواد العادية زي الدهب أو الكربون أول ما توصل للحجم ده، صفاتها وسلوكها بيتغيروا تماماً عن حجمها الطبيعي.',
       visual: { type: 'image', src: 'images.jfif', cover: true }
     },
     {
-      section: 0, shortLabel: 'الميكروسكوب 3D', duration: 16,
+      section: 0, label: 'الميكروسكوب 3D', duration: 15,
       tag: '1 nm = 10⁻⁹ m', title: 'إزاي بنقيس ونشوف النانو؟',
       en: '1 nanometer = one billionth of a meter (1 nm = 10⁻⁹ m). Scientists use a Scanning Electron Microscope (SEM) firing electrons instead of light.',
-      ar: 'النانومتر هو واحد من مليار من المتر (يعني عصاية متر مقطوعة مليار حتة، حتة واحدة منهم هي 1 نانومتر). عشان نشوفه بنستخدم الميكروسكوب الإلكتروني الماسح (SEM) اللي بيطلق إلكترونات بدل الضوء العادي.',
+      ar: 'النانومتر هو واحد من مليار من المتر (عصاية متر مقطوعة مليار حتة، حتة واحدة منهم هي 1 نانومتر). وعشان نشوفه بنستخدم الميكروسكوب الإلكتروني الماسح (SEM) اللي بيطلق إلكترونات بدل الضوء العادي.',
       visual: { type: 'sem' }
     },
     {
-      section: 0, shortLabel: 'جوانتي الملاكمة', duration: 18,
-      tag: 'سؤال عم سمسم', title: 'ليه ما نستخدمش عدسات عادية قوية؟',
+      section: 0, label: 'جوانتي الملاكمة', duration: 17,
+      tag: 'عم سمسم', title: 'ليه ما نستخدمش عدسات عادية قوية؟',
       question: 'عم سمسم: ليه ما نركبش عدسات إزاز قوية في ميكروسكوب عادي بدل الميكروسكوب الإلكتروني الغالي؟',
       en: 'Light waves are 400–700 nm wide — trying to detect a 1 nm particle with light is like picking up a grain of sand wearing giant boxing gloves!',
       ar: 'تخيل إنك لابس جوانتي ملاكمة ضخم وبتحاول تمسك حباية رمل! مستحيل تحس بيها. موجة الضوء العادي تخينة (400–700 نانومتر)، فبتعدي فوق جسيم النانو من غير ما تخبط فيه. الإلكترونات أرفع بآلاف المرات فبتخبط فيه وترسم صورته.',
@@ -660,8 +705,8 @@
       visual: { type: 'image', src: 'image_a70ffd65.jpg' }
     },
     {
-      section: 0, shortLabel: 'الذهب الأحمر', duration: 17,
-      tag: 'سؤال عم سمير', title: 'ليه الدهب بيتقلب لونه لأحمر؟',
+      section: 0, label: 'الذهب الأحمر', duration: 16,
+      tag: 'عم سمير', title: 'ليه الدهب بيتقلب لونه لأحمر؟',
       question: 'عم سمير: مش هي نفس ذرة الدهب؟ ليه لونه بيتغير من أصفر لأحمر في حجم النانو؟',
       en: 'Like a radio antenna: electrons in a big gold bar reflect yellow light, but squeezed in a 10 nm ball they vibrate differently and reflect ruby red.',
       ar: 'زي إريال الراديو: لو طويل بيلقط موجات معينة، ولو قصّرته بيلقط موجات تانية خالص. في السبيكة الكبيرة إلكترونات الدهب بتعكس الأصفر، لكن في كورة 10 نانومتر بتتزنق وحركتها تتغير فتعكس الأحمر والبنفسجي زي الأنابيب دي.',
@@ -669,24 +714,24 @@
       visual: { type: 'image', src: 'Color-changes-of-the-reaction-solution-during-the-course-of-colloidal-AuNPs-formation.webp' }
     },
 
-    // ===== القسم 2 (60 ثانية) =====
+    // القسم 2 (60 ثانية)
     {
-      section: 1, shortLabel: 'الـ 7 أمثلة 3D', duration: 22,
+      section: 1, label: 'الـ 7 أمثلة 3D', duration: 22,
       tag: '2- What is the Nanoscale?', title: 'مقياس النانو (من 1 لـ 100 نانومتر)',
       en: 'The nanoscale covers sizes from 1 to 100 nanometers. Switch between all 7 examples to watch the zoom and inspect each 3D model.',
       ar: 'مقياس النانو بيشمل أي حاجة حجمها من 1 لـ 100 نانومتر. بدّل بين الـ 7 أمثلة من الأزرار عشان تشوف التقريب والمجسم الـ 3D لكل واحد.',
       visual: { type: 'zoom' }
     },
     {
-      section: 1, shortLabel: 'المقارنة 3D', duration: 12,
+      section: 1, label: 'المقارنة 3D', duration: 12,
       tag: 'مقارنة الأحجام', title: 'الـ 7 أمثلة جنب بعض بالـ 3D',
       en: 'From 0.1 nm Water and 0.5 nm Benzene, through Nanotubes and 10 nm Gold inside the nanoscale, up to 1 µm Virus, 5 µm Red Blood Cell, and 100 µm Hair.',
       ar: 'الترتيب من الأصغر للأكبر: الماء (0.1 nm) والبنزين (0.5 nm) أصغر من النانو، بعدين أنبوبة الكربون والذهب (10 nm) جوه منطقة النانو، وبعدهم الفيروس (1 µm) وخلية الدم (5 µm) والشعرة (100 µm).',
       visual: { type: 'lineup' }
     },
     {
-      section: 1, shortLabel: 'الطوبة والعمارة', duration: 12,
-      tag: 'سؤال عم سمسم', title: 'ليه المية والبنزين بره مقياس النانو؟',
+      section: 1, label: 'الطوبة والعمارة', duration: 12,
+      tag: 'عم سمسم', title: 'ليه المية والبنزين بره مقياس النانو؟',
       question: 'عم سمسم: ليه طردنا جزيء المية (0.1 nm) والبنزين (0.5 nm) بره النانو مع إنهم صغيرين جداً؟',
       en: 'A single brick is not a building. Nanoscale properties only appear when dozens of atoms group together between 1 and 100 nm.',
       ar: 'هل طوبة واحدة لوحدها تتسمى عمارة؟ لأ! لازم ترص طوب كتير مع بعض. جزيء المية مجرد "طوبة" في الكيمياء العادية؛ صفات النانو مش بتظهر غير لما يتجمع عشرات الذرات مع بعض في حجم من 1 لـ 100 نانومتر.',
@@ -694,8 +739,8 @@
       visual: { type: 'canvas', sim: 'brick' }
     },
     {
-      section: 1, shortLabel: 'الشحط والـ 100 عيل', duration: 14,
-      tag: 'سؤال عم سمير', title: 'إزاي جسيم النانو يغلب الفيروس؟',
+      section: 1, label: 'الشحط والـ 100 عيل', duration: 14,
+      tag: 'عم سمير', title: 'إزاي جسيم النانو يغلب الفيروس؟',
       question: 'عم سمير: الفيروس أكبر من جسيم النانو بـ 100 مرة، إزاي النانو الصغير يقدر يوقفه؟',
       en: 'Because nanoparticles (10 nm) are 100 times smaller than a virus (1000 nm), hundreds of them swarm and lock it down from every angle.',
       ar: 'تخيل إنك شحط كبير وعريض وفجأة هجم عليك 100 عيل صغير؛ اللي ماسك إيدك واللي متبت في رجلك.. مش هتعرف تتحرك! ده اللي بيحصل للفيروس: جسيمات النانو بتتلم عليه من كل ناحية وتكتّف شوكه فما يقدرش يخترق خلايانا.',
@@ -703,17 +748,17 @@
       visual: { type: 'image', src: 'WhatsApp Image 2026-10-27 at 3.01.31 AM.jpeg' }
     },
 
-    // ===== القسم 3 (48 ثانية) =====
+    // القسم 3 (46 ثانية)
     {
-      section: 2, shortLabel: 'المواد النانوية 3D', duration: 16,
+      section: 2, label: 'المواد النانوية 3D', duration: 16,
       tag: '3- What are Nanomaterials?', title: 'المواد النانوية وأشهر أمثلتها',
       en: 'Nanomaterials have at least one dimension in the nanoscale (1–100 nm). Examples: Gold nanoparticles, Silver nanoparticles, and Carbon nanotubes.',
       ar: 'المادة النانوية هي أي مادة ليها بُعد واحد على الأقل (طول أو عرض أو سمك) في نطاق 1–100 نانومتر. أشهر 3 أمثلة: جسيمات الذهب النانوية، جسيمات الفضة النانوية، وأنابيب الكربون النانوية.',
       visual: { type: 'nanomat' }
     },
     {
-      section: 2, shortLabel: 'إسكرينة الموبايل', duration: 15,
-      tag: 'سؤال عم سمسم', title: 'ليه بنقول "بُعد واحد على الأقل"؟',
+      section: 2, label: 'إسكرينة الموبايل', duration: 14,
+      tag: 'عم سمسم', title: 'ليه بنقول "بُعد واحد على الأقل"؟',
       question: 'عم سمسم: لو عندي طبقة كبيرة شايفها بعيني، إزاي أقول عليها مادة نانوية؟',
       en: 'An ultra-thin screen film covers the whole phone, yet its thickness is only a few nanometers — squeezing electrons inside that thin layer.',
       ar: 'بص على الطبقة الرقيقة اللي بين الصوابع دي: طولها وعرضها كبار ومغطيين الشاشة كلها، لكن "السُمك" بتاعها بالنانومتر! طالما بُعد واحد بس في مقياس النانو، المادة بتاخد خصائص النانو فوراً.',
@@ -721,8 +766,8 @@
       visual: { type: 'image', src: 'image_e7abb16.jpg' }
     },
     {
-      section: 2, shortLabel: 'الكوتشينة والمروحة', duration: 17,
-      tag: 'سؤال عم سمير', title: 'ليه أنبوبة الكربون أقوى من القلم الرصاص؟',
+      section: 2, label: 'الكوتشينة والمروحة', duration: 16,
+      tag: 'عم سمير', title: 'ليه أنبوبة الكربون أقوى من القلم الرصاص؟',
       question: 'عم سمير: سن القلم الرصاص وأنبوبة الكربون الاتنين كربون 100%.. ليه واحد بيتقطم والتاني أقوى من الصلب؟',
       en: 'Pencil graphite is loose stacked layers that slide apart like unglued playing cards; a Carbon Nanotube is tightly bonded into a solid cylinder.',
       ar: 'بص على الكوتشينة قدام المروحة: الورق السايب اتزحلق وطار في ثانية (ده سن القلم الرصاص، طبقات سايبة فوق بعض). لكن الرزمة المتلزقة بالشمع بقت كتلة صلبة مابتتحركش، وده بالظبط ترابط ذرات الكربون في الأنبوبة النانوية.',
@@ -730,24 +775,24 @@
       visual: { type: 'image', src: 'download.jfif' }
     },
 
-    // ===== القسم 4 (52 ثانية) =====
+    // القسم 4 (53 ثانية)
     {
-      section: 3, shortLabel: 'مساحة السطح', duration: 14,
+      section: 3, label: 'مساحة السطح', duration: 14,
       tag: '4- Properties of Nanomaterials', title: 'مساحة السطح الكبيرة وسرعة التفاعل',
       en: 'Nanomaterials have a huge surface area compared to their volume, causing much faster chemical reactivity — just like slicing a potato into thin chips.',
       ar: 'لما تقطّع بطاطساية كاملة لشرائح شيبسي رفيعة، حجمها ما اتغيرش لكن السطح المكشوف للزيت زاد جداً فبتتحمر في ثواني. نفس الفكرة في النانو: بنقسّم المادة لحجم صغير جداً فمساحة السطح بتضاعف والتفاعل بيبقى أسرع بكتير.',
       visual: { type: 'canvas', sim: 'surface' }
     },
     {
-      section: 3, shortLabel: 'فيديو الحديد النانوي', duration: 14,
+      section: 3, label: 'فيديو الحديد النانوي', duration: 15,
       tag: 'تجربة عملية', title: 'سبيكة الحديد مقابل بودرة الحديد النانوي',
       en: 'A solid iron bar barely reacts with a flame, while nano-iron powder bursts into bright sparks the moment it touches air.',
       ar: 'ركز في الفيديو: سبيكة الحديد الصلبة مش بتولع بالنار، لكن أول ما نرش بودرة الحديد النانوي في الهوا بتولع لوحدها في ثانية! عشان كل ذراتها اتكشفت للأكسجين مع بعض في نفس اللحظة.',
       visual: { type: 'reactivity' }
     },
     {
-      section: 3, shortLabel: 'الإيد الفاضية', duration: 13,
-      tag: 'سؤال عم سمسم', title: 'ليه ذرة السطح بتتفاعل أسرع من اللي جوه؟',
+      section: 3, label: 'الإيد الفاضية', duration: 13,
+      tag: 'عم سمسم', title: 'ليه ذرة السطح بتتفاعل أسرع من اللي جوه؟',
       question: 'عم سمسم: ليه الذرة اللي على الحرف بره بتبقى مستعجلة تتفاعل أكتر من الذرة اللي جوه؟',
       en: 'Atoms inside have all bonds locked, while surface atoms have free unbonded hands ready to grab and react instantly.',
       ar: 'زي الصحاب اللي ماسكين إيد بعض في الصورة: اللي في النص إيديه الاتنين مشغولين، فلو 100 جنيه وقعت مش هيعرف يمسكها. أما اللي على الحرف فإيده فاضية بيخطفها في ثانية! ذرات السطح إيديها الكيميائية حرة فبتهجم وتتفاعل فوراً.',
@@ -755,8 +800,8 @@
       visual: { type: 'image', src: 'Gemini_Generated_Image_5a8kd5a8kd5a8kd5.jfif' }
     },
     {
-      section: 3, shortLabel: 'المسمار والبودرة', duration: 11,
-      tag: 'سؤال عم سمير', title: 'ليه المسمار بيصدي بس والبودرة بتولع؟',
+      section: 3, label: 'المسمار والبودرة', duration: 11,
+      tag: 'عم سمير', title: 'ليه المسمار بيصدي بس والبودرة بتولع؟',
       question: 'عم سمير: المسمار الحديد لو قربت منه كبريت ما بيولعش، ليه البودرة النانوية بتشتعل؟',
       en: 'An iron nail rusts slowly over months and loses its tiny heat; nano-iron reacts all at once in a millisecond, concentrating enough heat to ignite.',
       ar: 'المسمار بيتفاعل مع الأكسجين ببطء على شهور (ده الصدأ) والحرارة بتتوزع وتبرد جوه المعدن. إنما في البودرة النانوية مليارات الذرات بتتفاعل في جزء من الثانية، فالحرارة كلها بتطلع مرة واحدة وتعمل شرار ونار.',
@@ -764,17 +809,17 @@
       visual: { type: 'canvas', sim: 'nail' }
     },
 
-    // ===== القسم 5 (75 ثانية) =====
+    // القسم 5 (79 ثانية)
     {
-      section: 4, shortLabel: 'الطب وكرة البوكي', duration: 13,
+      section: 4, label: 'الطب وكرة البوكي', duration: 14,
       tag: '5- Applications | 1. Medicine', title: 'الطب: كرة البوكي (C₆₀) وكبسولات الذهب',
       en: 'Bucky Ball (C₆₀) is a hollow 60-carbon cage that carries medicine to diseased cells. Gold nanoshells heat up under infrared light to destroy tumors.',
       ar: 'كرة البوكي (C₆₀) كورة كربون مفرغة شبه كورة القدم، بنخبّي جواها الدواء عشان يمشي بأمان وما يخرجش غير عند الخلية المريضة. وكبسولات الذهب النانوية بتتجمع في الورم وتقضي عليه بالأشعة تحت الحمراء من غير جراحة.',
       visual: { type: 'bucky' }
     },
     {
-      section: 4, shortLabel: 'القفل والمفتاح', duration: 12,
-      tag: 'سؤال عم سمسم', title: 'إزاي كرة البوكي بتعرف الخلية المريضة؟',
+      section: 4, label: 'القفل والمفتاح', duration: 13,
+      tag: 'عم سمسم', title: 'إزاي كرة البوكي بتعرف الخلية المريضة؟',
       question: 'عم سمسم: هي كرة البوكي ليها GPS عشان تسيب الخلايا السليمة وتفتح عند المريضة بس؟',
       en: 'It works by "Lock and Key": sick cells carry unique receptors (locks), and scientists attach a matching chemical key (ligand) on the Bucky Ball.',
       ar: 'شغالة بنظام "القفل والمفتاح": الخلية المريضة عليها بروتين معين بره عامل زي "القفل"، والعلماء بيركبوا على كرة البوكي "مفتاح كيميائي" ما يركبش غير في القفل ده بس، فتعدي جنب الخلايا السليمة وما تفتحش غير عند المريضة.',
@@ -782,29 +827,29 @@
       visual: { type: 'image', src: 'image_2e8b72c0.jpg' }
     },
     {
-      section: 4, shortLabel: 'واقي الشمس', duration: 11,
+      section: 4, label: 'واقي الشمس', duration: 12,
       tag: '2. Cosmetics', title: 'مستحضرات التجميل وواقي الشمس الشفاف',
       en: 'Nano zinc and titanium oxide in sunscreens block harmful UV rays while staying 100% invisible on skin, and nano-capsules deliver vitamins deep down.',
       ar: 'زمان واقي الشمس كان بيسيب طبقة بيضا تقيلة على الوش. دلوقتي جزيئات النانو فيه صغيرة جداً فبتبقى شفافة 100% ومش بتبان، وفي نفس الوقت بتعكس أشعة الشمس الضارة (UV). وكبسولات النانو بتوصل الفيتامينات لأعمق طبقات الجلد.',
       visual: { type: 'canvas', sim: 'sunscreen' }
     },
     {
-      section: 4, shortLabel: 'تنقية المياه', duration: 11,
+      section: 4, label: 'تنقية المياه', duration: 12,
       tag: '3. Water Purification', title: 'فلاتر النانو وتنقية المياه بالمغناطيس',
       en: 'Carbon nanotube filters act like ultra-fine sieves blocking bacteria, while magnetic nano-iron binds to toxins so a magnet pulls them out in seconds.',
       ar: 'فلاتر أنابيب الكربون عاملة زي مصفاة فتحاتها بالنانومتر: تعدّي المية وتحبس البكتيريا والأملاح. وكمان بنرمي حبيبات حديد مغناطيسية تلزق في السموم، وبمغناطيس واحد نسحبها بره ونسيب المية نظيفة في ثواني.',
       visual: { type: 'canvas', sim: 'water' }
     },
     {
-      section: 4, shortLabel: 'المعالجات 3nm', duration: 11,
+      section: 4, label: 'المعالجات 3nm', duration: 11,
       tag: '4. Electronics', title: 'الإلكترونيات ومعالجات الـ 3 نانومتر',
       en: 'Modern CPUs pack billions of 3 nm switches called Transistors onto a tiny chip, making phones and computers much faster while saving battery.',
       ar: 'جوه المعالج فيه مليارات المفاتيح النانوية اسمها الترانزستورات (حجمها 3 نانومتر بس). كل ما نصغّرها، بنحط عدد أكبر في شريحة صغيرة، فالأجهزة بتبقى أسرع بكتير وتستهلك بطارية أقل.',
       visual: { type: 'cpu' }
     },
     {
-      section: 4, shortLabel: 'شبح النفق الكمي', duration: 12,
-      tag: 'سؤال عم سمير', title: 'ليه ما نصغرش الترانزستور لـ 0.1 نانومتر؟',
+      section: 4, label: 'شبح النفق الكمي', duration: 12,
+      tag: 'عم سمير', title: 'ليه ما نصغرش الترانزستور لـ 0.1 نانومتر؟',
       question: 'عم سمير: طالما التصغير بيسرّع الموبايل، ليه ما نوصلش بالترانزستور لـ 0.1 نانومتر؟',
       en: 'Below 1 nm, Quantum Tunneling happens: electrons act like ghosts passing right through the closed transistor gate, leaking electricity and overheating the chip.',
       ar: 'الترانزستور عبارة عن محبس بيقفل الكهرباء (0) ويفتحها (1). لو صغّرنا الباب لأقل من 1 نانومتر بيحصل "النفق الكمي": الإلكترونات بتتصرف زي الأشباح وتعدي من الباب وهو مقفول! فالكهرباء تسرّب والمعالج يسخن ويطلع حسابات غلط.',
@@ -812,34 +857,30 @@
       visual: { type: 'image', src: 'download (1).jfif' }
     },
     {
-      section: 4, shortLabel: 'النهاية', duration: 5,
+      section: 4, label: 'النهاية', duration: 5,
       isOutro: true,
-      tag: 'النهاية', title: 'Eng: Youssef Elahariry',
       en: 'This website was created and programmed by',
       ar: 'تم صنع وبرمجة هذا الموقع بواسطة',
       visual: { type: 'image', src: 'Gemini_Generated_Image_as058aas058aas05.jfif' }
     }
   ];
 
-  // حساب أوقات البداية لكل شريحة (المجموع = 300 ثانية)
-  let totalDuration = 0;
-  SLIDES.forEach(s => {
-    s.startTime = totalDuration;
-    totalDuration += s.duration;
-    s.endTime = totalDuration;
+  // حساب أوقات البداية والنهاية لكل لقطة (المجموع = 300 ثانية)
+  let TOTAL_TIME = 0;
+  SHOTS.forEach(s => {
+    s.start = TOTAL_TIME;
+    TOTAL_TIME += s.duration;
+    s.end = TOTAL_TIME;
   });
 
-  // =========================================================================
-  // 2. بيانات الـ 7 أمثلة في القسم الثاني
-  // =========================================================================
   const ZOOM_EXAMPLES = [
-    { label: '1. Water (0.1 nm)', video: 'gemini_generated_video_855f0739.mp4', glb: 'h2o_molecule.glb', useThree: false, desc: 'جزيء الماء (H₂O) — 0.1 نانومتر' },
-    { label: '2. Benzene (0.5 nm)', video: 'gemini_generated_video_6b0c100f.mp4', glb: 'chemistry_benzene.glb', useThree: false, desc: 'جزيء البنزين (C₆H₆) — 0.5 نانومتر' },
-    { label: '3. Nanotube (~1.5 nm)', video: 'dreamina-2026-10-27-5519-A seamless, continuous scientific 3D cin....mp4', glb: 'nanotube.glb', useThree: false, desc: 'أنبوبة الكربون النانوية — ~1.5 نانومتر' },
-    { label: '4. Gold (10 nm)', video: 'WhatsApp Video 2026-10-27 at 1.23.34 AM.mp4', glb: null, useThree: true, threeType: 'gold', desc: 'جسيم الذهب النانوي — 10 نانومتر' },
-    { label: '5. Virus (1 µm)', video: 'WhatsApp Video 2026-10-27 at 1.24.05 AM.mp4', glb: 'virus_particle.glb', useThree: false, desc: 'الفيروس — 1 ميكرومتر (1000 نانومتر)' },
-    { label: '6. Blood Cell (5 µm)', video: 'WhatsApp Video 2026-10-27 at 1.24.14 AM.mp4', glb: 'red_blood_cells_erythrocytes.glb', useThree: false, desc: 'خلية الدم الحمراء — 5 ميكرومتر' },
-    { label: '7. Hair (100 µm)', video: 'WhatsApp Video 2026-10-27 at 2.04.13 AM.mp4', glb: null, useThree: true, threeType: 'hair', desc: 'شعرة الإنسان — 100 ميكرومتر' }
+    { label: '1. Water (0.1 nm)', video: 'gemini_generated_video_855f0739.mp4', glb: 'h2o_molecule.glb', useThree: false },
+    { label: '2. Benzene (0.5 nm)', video: 'gemini_generated_video_6b0c100f.mp4', glb: 'chemistry_benzene.glb', useThree: false },
+    { label: '3. Nanotube (~1.5 nm)', video: 'dreamina-2026-10-27-5519-A seamless, continuous scientific 3D cin....mp4', glb: 'nanotube.glb', useThree: false },
+    { label: '4. Gold (10 nm)', video: 'WhatsApp Video 2026-10-27 at 1.23.34 AM.mp4', glb: null, useThree: true, threeType: 'gold' },
+    { label: '5. Virus (1 µm)', video: 'WhatsApp Video 2026-10-27 at 1.24.05 AM.mp4', glb: 'virus_particle.glb', useThree: false },
+    { label: '6. Blood Cell (5 µm)', video: 'WhatsApp Video 2026-10-27 at 1.24.14 AM.mp4', glb: 'red_blood_cells_erythrocytes.glb', useThree: false },
+    { label: '7. Hair (100 µm)', video: 'WhatsApp Video 2026-10-27 at 2.04.13 AM.mp4', glb: null, useThree: true, threeType: 'hair' }
   ];
 
   fetch('./').then(r => r.text()).then(html => {
@@ -848,209 +889,253 @@
   }).catch(() => {});
 
   // =========================================================================
-  // 3. حالة المشغل والتحكم في الوقت
+  // 2. حالة مشغّل الفيديو (يبدأ تشغيل تلقائي فوراً)
   // =========================================================================
   let currentTime = 0;
-  let currentSlideIdx = -1;
-  let isPlaying = false;
-  let lastTick = null;
+  let currentIdx = -1;
+  let isPlaying = true; // يشتغل تلقائي زي الفيديو أول ما يفتح
+  let speed = 1;
+  const SPEEDS = [1, 1.25, 1.5, 0.75];
+  let speedIdx = 0;
+  let lastFrame = null;
   let currentZoomIdx = 0;
   let currentNanomat = 'gold';
   let activeSim = null;
 
-  const sectionsNavEl = document.getElementById('sections-nav');
-  const subPillsEl = document.getElementById('sub-pills');
-  const mainStageEl = document.getElementById('main-stage');
-  const textPaneEl = document.getElementById('text-pane');
-  const visualPaneEl = document.getElementById('visual-pane');
-  const timelineFillEl = document.getElementById('timeline-fill');
-  const timelineWrapEl = document.getElementById('timeline-wrap');
-  const timeReadoutEl = document.getElementById('time-readout');
-  const slideCounterEl = document.getElementById('slide-counter');
+  const stageEl = document.getElementById('stage');
+  const textColEl = document.getElementById('text-col');
+  const mediaColEl = document.getElementById('media-col');
+  const shotTimerPill = document.getElementById('shot-timer-pill');
+  const subItemsEl = document.getElementById('sub-items');
+  const scrubberWrap = document.getElementById('scrubber-wrap');
+  const scrubberFill = document.getElementById('scrubber-fill');
+  const scrubberThumb = document.getElementById('scrubber-thumb');
+  const scrubberTicks = document.getElementById('scrubber-ticks');
+  const timeTextEl = document.getElementById('time-text');
   const btnPlayEl = document.getElementById('btn-play');
+  const btnSpeedEl = document.getElementById('btn-speed');
+  const chaptersPopup = document.getElementById('chapters-popup');
 
-  // بناء أزرار الأقسام العلوية
-  SECTIONS.forEach(sec => {
-    const b = document.createElement('button');
-    b.className = 'sec-btn';
-    b.textContent = sec.label;
-    b.onclick = () => {
-      const idx = SLIDES.findIndex(s => s.section === sec.id);
-      if (idx !== -1) goToSlide(idx);
-    };
-    sectionsNavEl.appendChild(b);
-  });
-
-  function formatTime(sec) {
-    const clamped = Math.max(0, Math.min(totalDuration, Math.floor(sec)));
-    const m = String(Math.floor(clamped / 60)).padStart(2, '0');
-    const s = String(clamped % 60).padStart(2, '0');
-    return `${m}:${s}`;
-  }
-
-  function updateTimelineUI() {
-    const pct = (currentTime / totalDuration) * 100;
-    timelineFillEl.style.width = `${Math.min(100, Math.max(0, pct))}%`;
-    timeReadoutEl.textContent = `${formatTime(currentTime)} / ${formatTime(totalDuration)}`;
-  }
-
-  function togglePlay() {
-    if (currentTime >= totalDuration) currentTime = 0;
-    isPlaying = !isPlaying;
-    btnPlayEl.textContent = isPlaying ? '⏸ إيقاف' : '▶ تشغيل';
-    lastTick = performance.now();
-  }
-
-  function skipSeconds(delta) {
-    currentTime = Math.max(0, Math.min(totalDuration - 0.01, currentTime + delta));
-    syncSlideFromTime();
-    updateTimelineUI();
-  }
-
-  function goToSlide(idx) {
-    const safeIdx = Math.max(0, Math.min(SLIDES.length - 1, idx));
-    currentTime = SLIDES[safeIdx].startTime;
-    renderSlide(safeIdx);
-    updateTimelineUI();
-  }
-
-  function nextSlide() {
-    if (currentSlideIdx < SLIDES.length - 1) goToSlide(currentSlideIdx + 1);
-  }
-
-  function prevSlide() {
-    if (currentSlideIdx > 0) goToSlide(currentSlideIdx - 1);
-  }
-
-  function syncSlideFromTime() {
-    let idx = SLIDES.findIndex(s => currentTime >= s.startTime && currentTime < s.endTime);
-    if (idx === -1) idx = SLIDES.length - 1;
-    if (idx !== currentSlideIdx) renderSlide(idx);
-  }
-
-  timelineWrapEl.addEventListener('click', (e) => {
-    const rect = timelineWrapEl.getBoundingClientRect();
-    // لأن الاتجاه RTL نحسب النسبة من اليمين أو اليسار حسب شكل شريط التقدم (هنا الشريط بيمتد من اليمين لليسار في RTL)
-    const ratio = (rect.right - e.clientX) / rect.width;
-    currentTime = Math.max(0, Math.min(totalDuration - 0.01, ratio * totalDuration));
-    syncSlideFromTime();
-    updateTimelineUI();
-  });
-
-  // اختصارات الكيبورد
-  window.addEventListener('keydown', (e) => {
-    if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
-    if (e.code === 'ArrowLeft') nextSlide();
-    if (e.code === 'ArrowRight') prevSlide();
-  });
-
-  // =========================================================================
-  // 4. عرض الشريحة الحالية والطبقة المرئية
-  // =========================================================================
-  const allLayers = document.querySelectorAll('.visual-layer');
+  const allLayers = document.querySelectorAll('.layer');
   const stageImg = document.getElementById('stage-img');
   const zoomVideo = document.getElementById('zoom-video');
   const zoomGlb = document.getElementById('zoom-glb');
   const zoomThreeEl = document.getElementById('zoom-three');
-  const reactVideo = document.getElementById('reactivity-video');
-  const reactOverlay = document.getElementById('reactivity-overlay');
+  const reactVideo = document.getElementById('react-video');
+  const reactEndBox = document.getElementById('react-end-box');
 
-  function renderSlide(idx) {
-    currentSlideIdx = idx;
-    const slide = SLIDES[idx];
-    slideCounterEl.textContent = `${idx + 1} / ${SLIDES.length}`;
+  // بناء علامات تقسيم الفصول على شريط الوقت
+  SHOTS.forEach((s, i) => {
+    if (i === 0) return;
+    const t = document.createElement('div');
+    t.className = 'tick';
+    t.style.left = ((s.start / TOTAL_TIME) * 100) + '%';
+    scrubberTicks.appendChild(t);
+  });
 
-    // تحديث أزرار الأقسام العلوية
-    Array.from(sectionsNavEl.children).forEach((btn, i) => {
-      btn.classList.toggle('active', i === slide.section);
+  // بناء قائمة الأقسام الخمسة
+  SECTIONS.forEach(sec => {
+    const firstShot = SHOTS.find(s => s.section === sec.id);
+    const btn = document.createElement('button');
+    btn.className = 'chap-item';
+    btn.innerHTML = `<span>${sec.title}</span><span style="font-family:Inter,monospace; font-size:0.78rem;">${fmtTime(firstShot.start)}</span>`;
+    btn.onclick = () => {
+      const idx = SHOTS.findIndex(s => s.section === sec.id);
+      if (idx !== -1) jumpToShot(idx);
+      chaptersPopup.classList.remove('open');
+    };
+    chaptersPopup.appendChild(btn);
+  });
+
+  function fmtTime(sec) {
+    const v = Math.max(0, Math.min(TOTAL_TIME, Math.floor(sec)));
+    const m = String(Math.floor(v / 60)).padStart(2, '0');
+    const s = String(v % 60).padStart(2, '0');
+    return `${m}:${s}`;
+  }
+
+  function updateClockUI() {
+    const pct = Math.max(0, Math.min(100, (currentTime / TOTAL_TIME) * 100));
+    scrubberFill.style.width = pct + '%';
+    scrubberThumb.style.left = pct + '%';
+    timeTextEl.textContent = `${fmtTime(currentTime)} / ${fmtTime(TOTAL_TIME)}`;
+
+    const shot = SHOTS[currentIdx];
+    if (shot && !shot.isOutro) {
+      const rem = Math.max(0, Math.ceil(shot.end - currentTime));
+      shotTimerPill.textContent = `باقي ${rem} ث`;
+    }
+  }
+
+  function togglePlay() {
+    if (currentTime >= TOTAL_TIME - 0.05) {
+      currentTime = 0;
+      syncShot();
+    }
+    isPlaying = !isPlaying;
+    btnPlayEl.textContent = isPlaying ? '⏸ إيقاف' : '▶ تشغيل';
+    lastFrame = performance.now();
+  }
+
+  function skipSec(delta) {
+    currentTime = Math.max(0, Math.min(TOTAL_TIME - 0.01, currentTime + delta));
+    syncShot();
+    updateClockUI();
+  }
+
+  function cycleSpeed() {
+    speedIdx = (speedIdx + 1) % SPEEDS.length;
+    speed = SPEEDS[speedIdx];
+    btnSpeedEl.textContent = speed + 'x';
+  }
+
+  function toggleChapters() {
+    chaptersPopup.classList.toggle('open');
+  }
+
+  function jumpToShot(idx) {
+    const safe = Math.max(0, Math.min(SHOTS.length - 1, idx));
+    currentTime = SHOTS[safe].start;
+    renderShot(safe);
+    updateClockUI();
+  }
+
+  function nextShot() {
+    if (currentIdx < SHOTS.length - 1) jumpToShot(currentIdx + 1);
+  }
+
+  function prevShot() {
+    if (currentIdx > 0) jumpToShot(currentIdx - 1);
+  }
+
+  function syncShot() {
+    let idx = SHOTS.findIndex(s => currentTime >= s.start && currentTime < s.end);
+    if (idx === -1) idx = SHOTS.length - 1;
+    if (idx !== currentIdx) renderShot(idx);
+  }
+
+  // السحب والضغط على شريط الوقت (يدعم الماوس والتاتش)
+  let isSeeking = false;
+  function seekAtClientX(clientX) {
+    const rect = scrubberWrap.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    currentTime = Math.min(TOTAL_TIME - 0.01, ratio * TOTAL_TIME);
+    syncShot();
+    updateClockUI();
+  }
+
+  scrubberWrap.addEventListener('pointerdown', (e) => {
+    isSeeking = true;
+    scrubberWrap.setPointerCapture(e.pointerId);
+    seekAtClientX(e.clientX);
+  });
+  scrubberWrap.addEventListener('pointermove', (e) => {
+    if (isSeeking) seekAtClientX(e.clientX);
+  });
+  scrubberWrap.addEventListener('pointerup', () => { isSeeking = false; });
+
+  // اختصارات الكيبورد
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
+    if (e.code === 'ArrowLeft') nextShot();
+    if (e.code === 'ArrowRight') prevShot();
+  });
+
+  // إغلاق قائمة الأقسام عند الضغط خارجها
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.chapters-popup') && !e.target.closest('[onclick="toggleChapters()"]')) {
+      chaptersPopup.classList.remove('open');
+    }
+  });
+
+  // =========================================================================
+  // 3. عرض اللقطة الحالية
+  // =========================================================================
+  function renderShot(idx) {
+    currentIdx = idx;
+    const shot = SHOTS[idx];
+
+    // تحديث قائمة الأقسام
+    Array.from(chaptersPopup.children).forEach((el, i) => {
+      el.classList.toggle('active', i === shot.section);
     });
 
-    // تحديث أزرار التنقل الفرعي داخل نفس القسم
-    subPillsEl.innerHTML = '';
-    SLIDES.forEach((s, sIdx) => {
-      if (s.section === slide.section) {
-        const pill = document.createElement('button');
-        pill.className = 'sub-pill' + (sIdx === idx ? ' active' : '');
-        pill.textContent = s.shortLabel;
-        pill.onclick = () => goToSlide(sIdx);
-        subPillsEl.appendChild(pill);
+    // تحديث أزرار التنقل داخل نفس القسم (صور / مجسمات)
+    subItemsEl.innerHTML = '';
+    SHOTS.forEach((s, sIdx) => {
+      if (s.section === shot.section) {
+        const b = document.createElement('button');
+        b.className = 'sub-btn' + (sIdx === idx ? ' active' : '');
+        b.textContent = s.label;
+        b.onclick = () => jumpToShot(sIdx);
+        subItemsEl.appendChild(b);
       }
     });
 
-    // إيقاف الفيديوهات عند مغادرة الشريحة
     zoomVideo.pause();
     reactVideo.pause();
     activeSim = null;
 
     // شاشة النهاية
-    if (slide.isOutro) {
-      mainStageEl.classList.add('full-center');
-      visualPaneEl.style.display = 'none';
-      textPaneEl.innerHTML = `
-        <div class="outro-card">
-          <div style="font-family:'Inter',sans-serif; font-weight:800; font-size:1.2rem;">${slide.en}</div>
-          <div style="font-weight:900; font-size:1.4rem;">${slide.ar}</div>
-          <img src="${slide.visual.src}" alt="Eng: Youssef Elahariry" />
-          <button class="ctrl-btn primary" onclick="goToSlide(0)">إعادة من البداية</button>
+    if (shot.isOutro) {
+      stageEl.classList.add('outro-mode');
+      mediaColEl.style.display = 'none';
+      textColEl.innerHTML = `
+        <div class="outro-wrap">
+          <div style="font-family:Inter,sans-serif; font-weight:800; font-size:1.15rem;">${shot.en}</div>
+          <div style="font-weight:900; font-size:1.35rem;">${shot.ar}</div>
+          <img src="${shot.visual.src}" alt="Eng: Youssef Elahariry" />
+          <button class="p-btn solid" onclick="currentTime=0; isPlaying=true; btnPlayEl.textContent='⏸ إيقاف'; jumpToShot(0);">إعادة التشغيل من الأول</button>
         </div>
       `;
       return;
     }
 
-    mainStageEl.classList.remove('full-center');
-    visualPaneEl.style.display = 'flex';
+    stageEl.classList.remove('outro-mode');
+    mediaColEl.style.display = 'flex';
 
-    // بناء محتوى عمود النص
+    // عرض النصوص
     let html = `
-      <div class="tag-row">
-        <span class="slide-tag">${slide.tag}</span>
-        <span class="slide-tag outline">${slide.duration} ثانية</span>
+      <div class="meta-row">
+        <span class="badge">${shot.tag}</span>
+        <span class="badge light">${idx + 1} / ${SHOTS.length}</span>
       </div>
-      <h1 class="slide-title">${slide.title}</h1>
+      <h1 class="shot-title">${shot.title}</h1>
     `;
-
-    if (slide.question) {
-      html += `<div class="qa-question">${slide.question}</div>`;
-    }
-
+    if (shot.question) html += `<div class="qa-box">${shot.question}</div>`;
     html += `
-      <div class="en-box">${slide.en}</div>
-      <div class="ar-box">${slide.ar}</div>
+      <div class="en-line">${shot.en}</div>
+      <div class="ar-line">${shot.ar}</div>
     `;
+    if (shot.stamp) html += `<div class="stamp">${shot.stamp}</div>`;
 
-    if (slide.stamp) {
-      html += `<div class="samir-stamp">${slide.stamp}</div>`;
-    }
-
-    // أزرار الـ 7 أمثلة في شريحة مقياس النانو
-    if (slide.visual.type === 'zoom') {
-      html += `<div class="inline-controls" id="zoom-btns">` +
+    if (shot.visual.type === 'zoom') {
+      html += `<div class="inline-actions" id="zoom-chips">` +
         ZOOM_EXAMPLES.map((ex, i) =>
-          `<button class="mini-btn ${i === currentZoomIdx ? 'active' : ''}" onclick="selectZoom(${i})">${ex.label}</button>`
+          `<button class="chip-btn ${i === currentZoomIdx ? 'active' : ''}" onclick="selectZoom(${i})">${ex.label}</button>`
         ).join('') +
         `</div>
-        <div class="inline-controls">
-          <button class="mini-btn" onclick="replayZoomVideo()">إعادة الفيديو</button>
-          <button class="mini-btn active" onclick="showZoom3D()">عرض الـ 3D فوراً</button>
+        <div class="inline-actions">
+          <button class="chip-btn" onclick="replayZoomVideo()">إعادة الفيديو</button>
+          <button class="chip-btn active" onclick="showZoom3D()">عرض الـ 3D</button>
         </div>`;
     }
 
-    // أزرار المواد النانوية الـ 3
-    if (slide.visual.type === 'nanomat') {
+    if (shot.visual.type === 'nanomat') {
       html += `
-        <div class="inline-controls" id="nanomat-btns">
-          <button class="mini-btn ${currentNanomat === 'gold' ? 'active' : ''}" onclick="switchNanomat('gold')">Gold Nanoparticles</button>
-          <button class="mini-btn ${currentNanomat === 'silver' ? 'active' : ''}" onclick="switchNanomat('silver')">Silver Nanoparticles</button>
-          <button class="mini-btn ${currentNanomat === 'cnt' ? 'active' : ''}" onclick="switchNanomat('cnt')">Carbon Nanotubes</button>
+        <div class="inline-actions" id="nanomat-chips">
+          <button class="chip-btn ${currentNanomat === 'gold' ? 'active' : ''}" onclick="switchNanomat('gold')">Gold</button>
+          <button class="chip-btn ${currentNanomat === 'silver' ? 'active' : ''}" onclick="switchNanomat('silver')">Silver</button>
+          <button class="chip-btn ${currentNanomat === 'cnt' ? 'active' : ''}" onclick="switchNanomat('cnt')">Carbon Nanotube</button>
         </div>`;
     }
 
-    textPaneEl.innerHTML = html;
+    textColEl.innerHTML = html;
 
-    // إظهار الطبقة المرئية المناسبة
+    // إظهار الطبقة المرئية
     allLayers.forEach(l => l.classList.remove('active'));
+    const v = shot.visual;
 
-    const v = slide.visual;
     if (v.type === 'image') {
       stageImg.src = v.src;
       stageImg.className = v.cover ? 'cover' : '';
@@ -1068,7 +1153,7 @@
       switchNanomat(currentNanomat);
     } else if (v.type === 'reactivity') {
       document.getElementById('layer-reactivity').classList.add('active');
-      reactOverlay.classList.remove('active');
+      reactEndBox.classList.remove('active');
       reactVideo.currentTime = 0;
       reactVideo.muted = true;
       reactVideo.play().catch(() => {});
@@ -1084,82 +1169,81 @@
   }
 
   // =========================================================================
-  // 5. مشاهد Three.js الأصلية (الدهب، الفضة، الشعرة، مقارنة الـ 7)
+  // 4. Three.js (محمي بـ try/catch حتى لا يوقف المشغل أبداً)
   // =========================================================================
-  function createScene(containerId, camPos) {
-    const container = document.getElementById(containerId);
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xf7f7f8);
+  let zoomCtx = null, zoomGroup = null;
+  let lineupCtx = null, lineupGroup = null;
+  let nanomatCtx = null, nanomatGroup = null;
 
-    const w = container.clientWidth || 640;
-    const h = container.clientHeight || 420;
-    const camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 1000);
-    camera.position.set(...camPos);
+  function makeThree(id, camPos) {
+    try {
+      if (typeof THREE === 'undefined') return null;
+      const el = document.getElementById(id);
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xf5f5f7);
+      const w = el.clientWidth || 500, h = el.clientHeight || 360;
+      const camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 1000);
+      camera.position.set(...camPos);
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(w, h);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      el.innerHTML = '';
+      el.appendChild(renderer.domElement);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(w, h);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
-    container.innerHTML = '';
-    container.appendChild(renderer.domElement);
+      const controls = THREE.OrbitControls ? new THREE.OrbitControls(camera, renderer.domElement) : null;
+      if (controls) controls.enableDamping = true;
 
-    const controls = new THREE.OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
+      scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+      const key = new THREE.DirectionalLight(0xffffff, 1.35);
+      key.position.set(8, 12, 10);
+      scene.add(key);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.9));
-    const key = new THREE.DirectionalLight(0xffffff, 1.4);
-    key.position.set(8, 12, 10);
-    scene.add(key);
-
-    const rim = new THREE.PointLight(0xd4d4d8, 1.0, 30);
-    rim.position.set(-8, 5, -6);
-    scene.add(rim);
-
-    return { scene, camera, renderer, controls, container };
+      return { scene, camera, renderer, controls, el };
+    } catch (e) {
+      return null;
+    }
   }
 
   function resizeThree(ctx) {
-    const w = ctx.container.clientWidth;
-    const h = ctx.container.clientHeight;
+    if (!ctx) return;
+    const w = ctx.el.clientWidth, h = ctx.el.clientHeight;
     if (!w || !h) return;
     ctx.camera.aspect = w / h;
     ctx.camera.updateProjectionMatrix();
     ctx.renderer.setSize(w, h);
   }
 
-  function buildThreeModel(type, group) {
+  function buildModel(type, group) {
+    if (!group || typeof THREE === 'undefined') return;
     while (group.children.length) group.remove(group.children[0]);
 
     if (type === 'gold' || type === 'silver') {
       const mat = new THREE.MeshPhysicalMaterial({
-        color: type === 'gold' ? 0xffd700 : 0xe5e7eb,
+        color: type === 'gold' ? 0xffd700 : 0xe4e4e7,
         emissive: type === 'gold' ? 0x92400e : 0x52525b,
         emissiveIntensity: 0.12,
-        metalness: 0.95,
-        roughness: 0.12,
-        clearcoat: 1.0
+        metalness: 0.94, roughness: 0.14, clearcoat: 1
       });
-      for (let i = 0; i < 110; i++) {
-        const phi = Math.acos(1 - 2 * (i + 0.5) / 110);
+      for (let i = 0; i < 100; i++) {
+        const phi = Math.acos(1 - 2 * (i + 0.5) / 100);
         const theta = Math.PI * (1 + Math.sqrt(5)) * i;
         const r = 1.65;
-        const atom = new THREE.Mesh(new THREE.SphereGeometry(0.32, 20, 20), mat);
-        atom.position.set(r * Math.sin(phi) * Math.cos(theta), r * Math.sin(phi) * Math.sin(theta), r * Math.cos(phi));
-        group.add(atom);
+        const m = new THREE.Mesh(new THREE.SphereGeometry(0.32, 18, 18), mat);
+        m.position.set(r * Math.sin(phi) * Math.cos(theta), r * Math.sin(phi) * Math.sin(theta), r * Math.cos(phi));
+        group.add(m);
       }
     } else if (type === 'hair') {
-      const cortex = new THREE.MeshPhysicalMaterial({ color: 0x27272a, roughness: 0.38, metalness: 0.15, clearcoat: 0.85 });
-      const scaleMat = new THREE.MeshPhysicalMaterial({ color: 0x3f3f46, roughness: 0.32, metalness: 0.2, clearcoat: 0.9, side: THREE.DoubleSide });
+      const cortex = new THREE.MeshPhysicalMaterial({ color: 0x27272a, roughness: 0.38, metalness: 0.15 });
+      const scaleMat = new THREE.MeshPhysicalMaterial({ color: 0x3f3f46, roughness: 0.32, side: THREE.DoubleSide });
       const shaft = new THREE.Group();
-      shaft.add(new THREE.Mesh(new THREE.CylinderGeometry(0.92, 0.92, 4.8, 32), cortex));
-      for (let l = 0; l < 14; l++) {
-        const y = -2.1 + l * 0.32;
+      shaft.add(new THREE.Mesh(new THREE.CylinderGeometry(0.92, 0.92, 4.8, 28), cortex));
+      for (let l = 0; l < 12; l++) {
+        const y = -2 + l * 0.35;
         for (let s = 0; s < 10; s++) {
           const a = (s * Math.PI * 2) / 10 + (l % 2) * 0.3;
-          const mesh = new THREE.Mesh(new THREE.CylinderGeometry(1.03, 0.93, 0.36, 14, 1, true, a, Math.PI * 2 / 10 + 0.15), scaleMat);
-          mesh.position.y = y;
-          shaft.add(mesh);
+          const m = new THREE.Mesh(new THREE.CylinderGeometry(1.03, 0.93, 0.36, 12, 1, true, a, Math.PI * 2 / 10 + 0.15), scaleMat);
+          m.position.y = y;
+          shaft.add(m);
         }
       }
       shaft.rotation.z = 0.45;
@@ -1167,45 +1251,49 @@
     }
   }
 
-  const zoomCtx = createScene('zoom-three', [0, 0.5, 6]);
-  const zoomGroup = new THREE.Group();
-  zoomCtx.scene.add(zoomGroup);
+  function initAllThree() {
+    zoomCtx = makeThree('zoom-three', [0, 0.5, 6]);
+    if (zoomCtx) { zoomGroup = new THREE.Group(); zoomCtx.scene.add(zoomGroup); }
 
-  const lineupCtx = createScene('lineup-three', [0, 2.2, 13.5]);
-  const lineupGroup = new THREE.Group();
-  lineupCtx.scene.add(lineupGroup);
-  const radii = [0.22, 0.35, 0.55, 0.85, 1.25, 1.75, 2.4];
-  const colors = [0x38bdf8, 0x64748b, 0x0f172a, 0xffd700, 0x10b981, 0xdc2626, 0x27272a];
-  const xPos = [-7.2, -5.4, -3.4, -1.1, 1.5, 4.5, 8.2];
-  for (let i = 0; i < 7; i++) {
-    const m = new THREE.Mesh(
-      new THREE.SphereGeometry(radii[i], 28, 28),
-      new THREE.MeshPhysicalMaterial({ color: colors[i], metalness: i === 3 ? 0.95 : 0.35, roughness: 0.18, clearcoat: 0.8 })
-    );
-    m.position.set(xPos[i], radii[i] - 1.5, 0);
-    lineupGroup.add(m);
+    lineupCtx = makeThree('lineup-three', [0, 2.2, 13.5]);
+    if (lineupCtx) {
+      lineupGroup = new THREE.Group();
+      lineupCtx.scene.add(lineupGroup);
+      const rad = [0.22, 0.35, 0.55, 0.85, 1.25, 1.75, 2.4];
+      const col = [0x38bdf8, 0x64748b, 0x09090b, 0xffd700, 0x10b981, 0xdc2626, 0x27272a];
+      const xs = [-7.2, -5.4, -3.4, -1.1, 1.5, 4.5, 8.2];
+      for (let i = 0; i < 7; i++) {
+        const m = new THREE.Mesh(
+          new THREE.SphereGeometry(rad[i], 24, 24),
+          new THREE.MeshPhysicalMaterial({ color: col[i], metalness: i === 3 ? 0.95 : 0.3, roughness: 0.2 })
+        );
+        m.position.set(xs[i], rad[i] - 1.5, 0);
+        lineupGroup.add(m);
+      }
+      const base = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.12, 3.6), new THREE.MeshBasicMaterial({ color: 0x09090b }));
+      base.position.set(-2.2, -1.6, 0);
+      lineupGroup.add(base);
+    }
+
+    nanomatCtx = makeThree('nanomat-three', [0, 0.5, 5.5]);
+    if (nanomatCtx) {
+      nanomatGroup = new THREE.Group();
+      nanomatCtx.scene.add(nanomatGroup);
+      buildModel('gold', nanomatGroup);
+    }
   }
-  const nanoBase = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.12, 3.6), new THREE.MeshBasicMaterial({ color: 0x0a0a0a }));
-  nanoBase.position.set(-2.2, -1.6, 0);
-  lineupGroup.add(nanoBase);
-
-  const nanomatCtx = createScene('nanomat-three', [0, 0.5, 5.5]);
-  const nanomatGroup = new THREE.Group();
-  nanomatCtx.scene.add(nanomatGroup);
-  buildThreeModel('gold', nanomatGroup);
 
   // تحكم الـ 7 أمثلة
   function selectZoom(idx) {
     currentZoomIdx = idx;
     const ex = ZOOM_EXAMPLES[idx];
-    const btns = document.querySelectorAll('#zoom-btns .mini-btn');
-    btns.forEach((b, i) => b.classList.toggle('active', i === idx));
+    document.querySelectorAll('#zoom-chips .chip-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
 
     zoomGlb.style.opacity = '0'; zoomGlb.style.pointerEvents = 'none';
     zoomThreeEl.style.opacity = '0'; zoomThreeEl.style.pointerEvents = 'none';
     zoomVideo.style.opacity = '1'; zoomVideo.style.pointerEvents = 'auto';
 
-    if (ex.useThree) buildThreeModel(ex.threeType, zoomGroup);
+    if (ex.useThree) buildModel(ex.threeType, zoomGroup);
     else zoomGlb.src = ex.glb;
 
     zoomVideo.src = ex.video;
@@ -1241,9 +1329,8 @@
   // تحكم المواد النانوية
   function switchNanomat(type) {
     currentNanomat = type;
-    const btns = document.querySelectorAll('#nanomat-btns .mini-btn');
     const types = ['gold', 'silver', 'cnt'];
-    btns.forEach((b, i) => b.classList.toggle('active', types[i] === type));
+    document.querySelectorAll('#nanomat-chips .chip-btn').forEach((b, i) => b.classList.toggle('active', types[i] === type));
 
     const threeDiv = document.getElementById('nanomat-three');
     const cntView = document.getElementById('nanomat-cnt');
@@ -1253,211 +1340,172 @@
     } else {
       cntView.style.display = 'none';
       threeDiv.style.display = 'block';
-      buildThreeModel(type, nanomatGroup);
+      buildModel(type, nanomatGroup);
       requestAnimationFrame(() => resizeThree(nanomatCtx));
     }
   }
 
-  // تحكم فيديو التفاعل
-  reactVideo.onended = () => reactOverlay.classList.add('active');
+  // تحكم فيديو الحديد
+  reactVideo.onended = () => reactEndBox.classList.add('active');
   reactVideo.onclick = () => reactVideo.paused ? reactVideo.play() : reactVideo.pause();
-  function replayReactivity() {
-    reactOverlay.classList.remove('active');
+  function replayReact() {
+    reactEndBox.classList.remove('active');
     reactVideo.currentTime = 0;
     reactVideo.play().catch(() => {});
   }
 
   // =========================================================================
-  // 6. الرسوم التوضيحية التفاعلية (للأجزاء بدون صور) بتصميم أبيض وأسود
+  // 5. الرسوم التوضيحية التفاعلية (أبيض وأسود) للأجزاء بدون صور
   // =========================================================================
   const simCanvas = document.getElementById('sim-canvas');
   const sctx = simCanvas.getContext('2d');
 
   function resizeSimCanvas() {
-    const rect = visualPaneEl.getBoundingClientRect();
+    const r = mediaColEl.getBoundingClientRect();
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    simCanvas.width = Math.max(300, rect.width) * dpr;
-    simCanvas.height = Math.max(200, rect.height) * dpr;
+    simCanvas.width = Math.max(280, r.width) * dpr;
+    simCanvas.height = Math.max(180, r.height) * dpr;
     sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function drawSimulations(t) {
+  function drawSim(t) {
     if (!activeSim) return;
-    const W = simCanvas.width / Math.min(window.devicePixelRatio || 1, 2);
-    const H = simCanvas.height / Math.min(window.devicePixelRatio || 1, 2);
-    sctx.clearRect(0, 0, W, H);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = simCanvas.width / dpr;
+    const H = simCanvas.height / dpr;
     sctx.fillStyle = '#ffffff';
     sctx.fillRect(0, 0, W, H);
-
     sctx.textAlign = 'center';
     sctx.textBaseline = 'middle';
 
-    // 1. الطوبة والعمارة
     if (activeSim === 'brick') {
-      const lx = W * 0.27, rx = W * 0.72, cy = H * 0.52;
-      // طوبة واحدة
-      sctx.strokeStyle = '#0a0a0a'; sctx.lineWidth = 2.5;
-      sctx.fillStyle = '#f3f4f6';
-      sctx.fillRect(lx - 36, cy - 16, 72, 32);
-      sctx.strokeRect(lx - 36, cy - 16, 72, 32);
-      sctx.fillStyle = '#0a0a0a'; sctx.font = '800 15px Cairo';
-      sctx.fillText('طوبة واحدة = جزيء واحد (0.1 nm)', lx, cy + 52);
-      sctx.fillStyle = '#6b7280'; sctx.font = '700 13px Cairo';
-      sctx.fillText('مش نانو (كيمياء عادية)', lx, cy + 76);
+      const lx = W * 0.26, rx = W * 0.72, cy = H * 0.5;
+      sctx.strokeStyle = '#09090b'; sctx.lineWidth = 2.5;
+      sctx.fillStyle = '#f4f4f5';
+      sctx.fillRect(lx - 34, cy - 15, 68, 30);
+      sctx.strokeRect(lx - 34, cy - 15, 68, 30);
+      sctx.fillStyle = '#09090b'; sctx.font = '800 14px Cairo';
+      sctx.fillText('طوبة واحدة = جزيء ماء', lx, cy + 46);
+      sctx.fillStyle = '#71717a'; sctx.font = '700 12px Cairo';
+      sctx.fillText('0.1 nm (مش نانو)', lx, cy + 68);
 
-      // فاصل
-      sctx.beginPath(); sctx.setLineDash([6, 6]); sctx.moveTo(W * 0.5, 40); sctx.lineTo(W * 0.5, H - 40);
-      sctx.strokeStyle = '#d1d5db'; sctx.stroke(); sctx.setLineDash([]);
+      sctx.beginPath(); sctx.setLineDash([5, 5]); sctx.moveTo(W * 0.5, 30); sctx.lineTo(W * 0.5, H - 30);
+      sctx.strokeStyle = '#d4d4d8'; sctx.stroke(); sctx.setLineDash([]);
 
-      // بناء عمارة متحرك
-      const totalBricks = 16;
-      const visible = Math.floor(((t * 0.0025) % 1.35) * totalBricks);
-      const bw = 38, bh = 20, cols = 4;
-      const startX = rx - (cols * bw) / 2;
-      const baseY = cy + 32;
-      for (let i = 0; i < Math.min(totalBricks, visible + 1); i++) {
-        const row = Math.floor(i / cols);
-        const col = i % cols;
-        const x = startX + col * bw + (row % 2 ? 6 : 0);
-        const y = baseY - (row + 1) * bh;
-        sctx.fillStyle = '#0a0a0a';
-        sctx.fillRect(x, y, bw - 3, bh - 3);
+      const count = 16;
+      const vis = Math.floor(((t * 0.0025) % 1.35) * count);
+      const bw = 34, bh = 18, cols = 4;
+      const sx = rx - (cols * bw) / 2, by = cy + 28;
+      for (let i = 0; i < Math.min(count, vis + 1); i++) {
+        const r = Math.floor(i / cols), c = i % cols;
+        sctx.fillStyle = '#09090b';
+        sctx.fillRect(sx + c * bw + (r % 2 ? 5 : 0), by - (r + 1) * bh, bw - 3, bh - 3);
       }
-      sctx.fillStyle = '#0a0a0a'; sctx.font = '800 15px Cairo';
-      sctx.fillText('تجمّع ذرات = جسيم نانو (1 - 100 nm)', rx, cy + 58);
-      sctx.fillStyle = '#0a0a0a'; sctx.font = '700 13px Cairo';
-      sctx.fillText('هنا تظهر خصائص النانو', rx, cy + 80);
+      sctx.fillStyle = '#09090b'; sctx.font = '800 14px Cairo';
+      sctx.fillText('عمارة ذرات = جسيم نانو', rx, cy + 48);
+      sctx.font = '700 12px Cairo';
+      sctx.fillText('1 - 100 nm', rx, cy + 68);
     }
 
-    // 2. مساحة السطح وتقطيع المكعب
     else if (activeSim === 'surface') {
-      const phase = (Math.sin(t * 0.002) + 1) / 2;
-      const lx = W * 0.27, rx = W * 0.72, cy = H * 0.48;
+      const p = (Math.sin(t * 0.0022) + 1) / 2;
+      const lx = W * 0.27, rx = W * 0.72, cy = H * 0.46;
+      const sz = Math.min(W, H) * 0.25;
 
-      // مكعب واحد سليم
-      const sz = Math.min(W, H) * 0.24;
-      sctx.fillStyle = '#0a0a0a';
+      sctx.fillStyle = '#09090b';
       sctx.fillRect(lx - sz / 2, cy - sz / 2, sz, sz);
-      sctx.fillStyle = '#ffffff'; sctx.font = '800 15px Inter';
+      sctx.fillStyle = '#ffffff'; sctx.font = '800 14px Inter';
       sctx.fillText('Area: 6', lx, cy);
-      sctx.fillStyle = '#0a0a0a'; sctx.font = '800 15px Cairo';
-      sctx.fillText('قطعة كبيرة (مساحة سطح صغيرة)', lx, cy + sz / 2 + 34);
+      sctx.fillStyle = '#09090b'; sctx.font = '800 13px Cairo';
+      sctx.fillText('قطعة كبيرة = تفاعل بطيء', lx, cy + sz / 2 + 32);
 
-      // مكعب مقسّم لمكعبات نانو
-      const n = 4;
-      const small = sz / n;
-      const gap = 3 + phase * 10;
-      const totalSpan = n * small + (n - 1) * gap;
-      const sx = rx - totalSpan / 2, sy = cy - totalSpan / 2;
+      const n = 4, sm = sz / n, gap = 2 + p * 9;
+      const span = n * sm + (n - 1) * gap;
+      const sx = rx - span / 2, sy = cy - span / 2;
       for (let r = 0; r < n; r++) {
         for (let c = 0; c < n; c++) {
-          sctx.fillStyle = '#0a0a0a';
-          sctx.fillRect(sx + c * (small + gap), sy + r * (small + gap), small, small);
+          sctx.fillStyle = '#09090b';
+          sctx.fillRect(sx + c * (sm + gap), sy + r * (sm + gap), sm, sm);
         }
       }
-      sctx.fillStyle = '#0a0a0a'; sctx.font = '800 15px Cairo';
-      sctx.fillText('نفس الحجم مقسّم = مساحة سطح ضخمة!', rx, cy + sz / 2 + 54);
+      sctx.fillStyle = '#09090b'; sctx.font = '800 13px Cairo';
+      sctx.fillText('نفس الحجم مقسّم = تفاعل سريع جداً', rx, cy + sz / 2 + 46);
     }
 
-    // 3. المسمار ضد بودرة الحديد
     else if (activeSim === 'nail') {
-      const lx = W * 0.28, rx = W * 0.72, cy = H * 0.5;
-      // مسمار حديد
-      sctx.fillStyle = '#171717';
-      sctx.fillRect(lx - 65, cy - 8, 120, 16);
-      sctx.fillRect(lx - 72, cy - 22, 12, 44);
-      sctx.beginPath(); sctx.moveTo(lx + 55, cy - 8); sctx.lineTo(lx + 78, cy); sctx.lineTo(lx + 55, cy + 8); sctx.fill();
-      sctx.fillStyle = '#0a0a0a'; sctx.font = '800 15px Cairo';
-      sctx.fillText('مسمار حديد: صدأ بطيء على شهور', lx, cy + 60);
+      const lx = W * 0.28, rx = W * 0.72, cy = H * 0.48;
+      sctx.fillStyle = '#18181b';
+      sctx.fillRect(lx - 58, cy - 7, 108, 14);
+      sctx.fillRect(lx - 66, cy - 20, 10, 40);
+      sctx.beginPath(); sctx.moveTo(lx + 50, cy - 7); sctx.lineTo(lx + 72, cy); sctx.lineTo(lx + 50, cy + 7); sctx.fill();
+      sctx.fillStyle = '#09090b'; sctx.font = '800 13px Cairo';
+      sctx.fillText('مسمار حديد: صدأ بطيء', lx, cy + 54);
 
-      // بودرة حديد نانو + شرارات
-      for (let i = 0; i < 40; i++) {
-        const angle = (i * 2.39996) + t * 0.001;
-        const dist = 12 + ((i * 19 + t * 0.06) % 75);
-        const px = rx + Math.cos(angle) * dist;
-        const py = cy + Math.sin(angle) * dist * 0.75;
-        const alpha = 1 - dist / 88;
-        sctx.fillStyle = `rgba(10, 10, 10, ${alpha})`;
+      for (let i = 0; i < 38; i++) {
+        const a = i * 2.4 + t * 0.001;
+        const d = 10 + ((i * 17 + t * 0.06) % 68);
+        const alpha = 1 - d / 80;
+        sctx.fillStyle = `rgba(9, 9, 11, ${alpha})`;
         sctx.beginPath();
-        sctx.arc(px, py, 2.5 + alpha * 2.5, 0, Math.PI * 2);
+        sctx.arc(rx + Math.cos(a) * d, cy + Math.sin(a) * d * 0.75, 2 + alpha * 2.5, 0, Math.PI * 2);
         sctx.fill();
       }
-      sctx.fillStyle = '#0a0a0a'; sctx.font = '800 15px Cairo';
-      sctx.fillText('بودرة حديد نانو: اشتعال فوري في الهوا!', rx, cy + 85);
+      sctx.fillStyle = '#09090b'; sctx.font = '800 13px Cairo';
+      sctx.fillText('بودرة نانو: اشتعال فوري', rx, cy + 74);
     }
 
-    // 4. واقي الشمس الشفاف
     else if (activeSim === 'sunscreen') {
       const skinY = H * 0.68;
-      // طبقة الجلد
-      sctx.fillStyle = '#f3f4f6';
-      sctx.fillRect(30, skinY, W - 60, H - skinY - 24);
-      sctx.strokeStyle = '#0a0a0a'; sctx.lineWidth = 2;
-      sctx.strokeRect(30, skinY, W - 60, H - skinY - 24);
-      sctx.fillStyle = '#0a0a0a'; sctx.font = '800 15px Cairo';
-      sctx.fillText('طبقة الجلد (محمية بالكامل)', W / 2, skinY + (H - skinY - 24) / 2);
+      sctx.fillStyle = '#f4f4f5';
+      sctx.fillRect(24, skinY, W - 48, H - skinY - 18);
+      sctx.strokeStyle = '#09090b'; sctx.lineWidth = 2;
+      sctx.strokeRect(24, skinY, W - 48, H - skinY - 18);
+      sctx.fillStyle = '#09090b'; sctx.font = '800 14px Cairo';
+      sctx.fillText('الجلد محمي بالكامل', W / 2, skinY + (H - skinY - 18) / 2);
 
-      // طبقة النانو الشفافة
-      sctx.strokeStyle = '#0a0a0a'; sctx.setLineDash([5, 5]);
-      sctx.strokeRect(30, skinY - 28, W - 60, 26);
-      sctx.setLineDash([]);
-      for (let x = 60; x < W - 50; x += 38) {
-        sctx.fillStyle = '#0a0a0a';
-        sctx.beginPath(); sctx.arc(x, skinY - 15, 4, 0, Math.PI * 2); sctx.fill();
+      sctx.setLineDash([5, 5]); sctx.strokeRect(24, skinY - 26, W - 48, 24); sctx.setLineDash([]);
+      for (let x = 50; x < W - 40; x += 34) {
+        sctx.fillStyle = '#09090b';
+        sctx.beginPath(); sctx.arc(x, skinY - 14, 3.5, 0, Math.PI * 2); sctx.fill();
       }
 
-      // أشعة UV تنعكس للأعلى
-      const shift = (t * 0.08) % 60;
-      sctx.strokeStyle = '#0a0a0a'; sctx.lineWidth = 2.5;
+      const sh = (t * 0.07) % 50;
+      sctx.strokeStyle = '#09090b'; sctx.lineWidth = 2.2;
       for (let i = 0; i < 4; i++) {
         const bx = W * (0.2 + i * 0.2);
-        sctx.beginPath();
-        sctx.moveTo(bx - 35, 45);
-        sctx.lineTo(bx, skinY - 30);
-        sctx.lineTo(bx + 35, 45 + (shift * 0.2));
-        sctx.stroke();
+        sctx.beginPath(); sctx.moveTo(bx - 30, 44); sctx.lineTo(bx, skinY - 28); sctx.lineTo(bx + 30, 44 + sh * 0.25); sctx.stroke();
       }
-      sctx.fillStyle = '#0a0a0a'; sctx.font = '800 15px Cairo';
-      sctx.fillText('أشعة الشمس الضارة (UV) بتنعكس عن طبقة النانو الشفافة', W / 2, 26);
+      sctx.fillStyle = '#09090b'; sctx.font = '800 14px Cairo';
+      sctx.fillText('أشعة UV بتنعكس عن طبقة النانو الشفافة', W / 2, 24);
     }
 
-    // 5. تنقية المياه بفلتر النانو
     else if (activeSim === 'water') {
       const fx = W * 0.5;
-      // الفلتر النانوي في النص
-      sctx.fillStyle = '#0a0a0a';
-      for (let y = 55; y < H - 55; y += 26) {
-        sctx.fillRect(fx - 7, y, 14, 15);
-      }
+      sctx.fillStyle = '#09090b';
+      for (let y = 50; y < H - 45; y += 24) sctx.fillRect(fx - 6, y, 12, 13);
 
-      // جزيئات المية الصغيرة تعدي بسلاسة
       for (let i = 0; i < 16; i++) {
-        const px = 40 + ((i * 53 + t * 0.09) % (W - 80));
-        const py = 70 + (i * 23) % (H - 140);
-        sctx.fillStyle = '#0a0a0a';
-        sctx.beginPath(); sctx.arc(px, py, 4, 0, Math.PI * 2); sctx.fill();
+        const px = 30 + ((i * 53 + t * 0.085) % (W - 60));
+        const py = 65 + (i * 21) % (H - 125);
+        sctx.fillStyle = '#09090b';
+        sctx.beginPath(); sctx.arc(px, py, 3.8, 0, Math.PI * 2); sctx.fill();
       }
 
-      // البكتيريا والشوائب الكبيرة تتحبس على اليمين/اليسار قبل الفلتر
       for (let i = 0; i < 6; i++) {
-        const bx = fx - 45 - (i % 3) * 28 + Math.sin(t * 0.003 + i) * 6;
-        const by = 80 + i * ((H - 160) / 5);
-        sctx.strokeStyle = '#0a0a0a'; sctx.lineWidth = 2.5;
-        sctx.fillStyle = '#e5e7eb';
-        sctx.beginPath(); sctx.arc(bx, by, 14, 0, Math.PI * 2); sctx.fill(); sctx.stroke();
+        const bx = fx - 40 - (i % 3) * 24 + Math.sin(t * 0.003 + i) * 5;
+        const by = 72 + i * ((H - 140) / 5);
+        sctx.strokeStyle = '#09090b'; sctx.lineWidth = 2.2;
+        sctx.fillStyle = '#e4e4e7';
+        sctx.beginPath(); sctx.arc(bx, by, 12, 0, Math.PI * 2); sctx.fill(); sctx.stroke();
       }
-
-      sctx.fillStyle = '#0a0a0a'; sctx.font = '800 14px Cairo';
-      sctx.fillText('بكتيريا وشوائب محبوسة', W * 0.24, 30);
-      sctx.fillText('فلتر نانو', fx, 30);
-      sctx.fillText('مياه نقية 100%', W * 0.76, 30);
+      sctx.fillStyle = '#09090b'; sctx.font = '800 13px Cairo';
+      sctx.fillText('بكتيريا محبوسة', W * 0.24, 26);
+      sctx.fillText('فلتر نانو', fx, 26);
+      sctx.fillText('مياه نقية', W * 0.76, 26);
     }
   }
 
-  // =========================================================================
-  // 7. الحلقة الرئيسية للتشغيل والتحريك + ملء الشاشة
-  // =========================================================================
-  function toggleFullScreen(el) {
+  function toggleFS(el) {
     if (!document.fullscreenElement) {
       if (el.requestFullscreen) el.requestFullscreen();
       else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
@@ -1473,41 +1521,46 @@
     if (activeSim) resizeSimCanvas();
   });
 
-  function mainLoop(now) {
-    requestAnimationFrame(mainLoop);
+  // =========================================================================
+  // 6. تشغيل المشغّل فوراً + حلقة الوقت والتحريك
+  // =========================================================================
+  initAllThree();
+  jumpToShot(0);
 
-    if (isPlaying && lastTick !== null) {
-      const dt = (now - lastTick) / 1000;
+  function tick(now) {
+    requestAnimationFrame(tick);
+
+    if (isPlaying && !isSeeking && lastFrame !== null) {
+      const dt = Math.min(0.25, (now - lastFrame) / 1000) * speed;
       currentTime += dt;
-      if (currentTime >= totalDuration) {
-        currentTime = totalDuration;
+      if (currentTime >= TOTAL_TIME) {
+        currentTime = TOTAL_TIME;
         isPlaying = false;
         btnPlayEl.textContent = '▶ إعادة';
       }
-      syncSlideFromTime();
-      updateTimelineUI();
+      syncShot();
+      updateClockUI();
     }
-    lastTick = now;
+    lastFrame = now;
 
-    // تحريك الـ 3D
-    zoomGroup.rotation.y += 0.008;
-    zoomCtx.controls.update();
-    zoomCtx.renderer.render(zoomCtx.scene, zoomCtx.camera);
+    if (zoomCtx && zoomGroup) {
+      zoomGroup.rotation.y += 0.008;
+      if (zoomCtx.controls) zoomCtx.controls.update();
+      zoomCtx.renderer.render(zoomCtx.scene, zoomCtx.camera);
+    }
+    if (lineupCtx) {
+      if (lineupCtx.controls) lineupCtx.controls.update();
+      lineupCtx.renderer.render(lineupCtx.scene, lineupCtx.camera);
+    }
+    if (nanomatCtx && nanomatGroup) {
+      nanomatGroup.rotation.y += 0.008;
+      if (nanomatCtx.controls) nanomatCtx.controls.update();
+      nanomatCtx.renderer.render(nanomatCtx.scene, nanomatCtx.camera);
+    }
 
-    lineupCtx.controls.update();
-    lineupCtx.renderer.render(lineupCtx.scene, lineupCtx.camera);
-
-    nanomatGroup.rotation.y += 0.008;
-    nanomatCtx.controls.update();
-    nanomatCtx.renderer.render(nanomatCtx.scene, nanomatCtx.camera);
-
-    // تحريك الرسوم التوضيحية
-    drawSimulations(now);
+    drawSim(now);
   }
-
-  // البداية
-  goToSlide(0);
-  requestAnimationFrame(mainLoop);
+  requestAnimationFrame(tick);
 </script>
 </body>
 </html>
